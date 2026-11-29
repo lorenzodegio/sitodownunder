@@ -7,7 +7,7 @@ import { OpeningBadge } from "@/components/OpeningBadge";
 import { Stemma } from "@/components/Stemma";
 import { site } from "@/content/site";
 import { eventiAttivi } from "@/data/eventi";
-import { elencoNomi, meseNovita, novitaInElenco } from "@/data/novita";
+import { elencoNomi, meseNovita, proposteVisibili } from "@/data/novita";
 import { theme } from "@/data/theme";
 import { nataleAttivo } from "@/lib/natale";
 import { faseDecorazione, stagioneAttiva } from "@/lib/season";
@@ -28,7 +28,7 @@ export async function Hero() {
   const [lunch, ape, cena, again] = site.hero.lines;
   const stagione = await stagioneAttiva();
   const fase = await faseDecorazione();
-  const elenco = novitaInElenco();
+  const elenco = proposteVisibili(fase);
   const mostraNovita = elenco.length > 0;
 
   return (

@@ -1,3 +1,4 @@
+import type { FaseInverno } from "@/lib/fase";
 import { contieneSegnaposto, visibileConSegnaposto } from "@/lib/segnaposto";
 
 export type Novita = {
@@ -10,6 +11,10 @@ export type Novita = {
   descrizione: string;
   prezzo: string;
   unita: string;
+  etichetta?: string;
+  badge?: string;
+  /** Visibile solo in quella fase. Le altre ci sono sempre. */
+  stagionale?: FaseInverno;
 };
 
 /** Novità del mese. Provenienza, peso, cottura e prezzo restano fuori finché sono tra parentesi. */
@@ -38,9 +43,28 @@ export const novita: readonly Novita[] = [
     "Costata",
     "Di scottona da 400 grammi alla griglia, condita con olio EVO non filtrato, sale Maldon a scaglie, servita con salsa chimichurri.",
   ),
+  voce(
+    "birra-renna-ciuca",
+    "32",
+    "La Renna Ciuca",
+    "Birrificio Du Lac. Belgian strong ale 9%, bottiglia da 75 cl: da condividere, a cena o dopo cena.",
+    {
+      etichetta: "è arrivata la birra di Natale",
+      badge: "Birra di Natale",
+      stagionale: "natale",
+      prezzo: "18",
+      unita: "",
+    },
+  ),
 ];
 
-function voce(id: string, slot: string, nome: string, descrizione: string): Novita {
+function voce(
+  id: string,
+  slot: string,
+  nome: string,
+  descrizione: string,
+  extra?: Partial<Pick<Novita, "etichetta" | "badge" | "stagionale" | "prezzo" | "unita">>,
+): Novita {
   return {
     id,
     slot,
@@ -51,6 +75,7 @@ function voce(id: string, slot: string, nome: string, descrizione: string): Novi
     descrizione,
     prezzo: "[prezzo]",
     unita: "[a persona / al etto]",
+    ...extra,
   };
 }
 
@@ -71,6 +96,19 @@ export function novitaInPagina(): readonly Novita[] {
 /** Voci con il nome già deciso. Si vedono anche se gli altri campi sono ancora tra parentesi. */
 export function novitaInElenco(): readonly Novita[] {
   return novita.filter((voce) => voce.nome && !contieneSegnaposto(voce.nome));
+}
+
+/** Le voci stagionali restano solo nella loro fase. Senza fase, solo quelle fisse. */
+export function proposteVisibili(fase: FaseInverno | null): readonly Novita[] {
+  return novitaInElenco().filter((voce) => !voce.stagionale || voce.stagionale === fase);
+}
+
+/** Il prezzo della birra esce solo se anche le altre card mostrano un prezzo. */
+export function prezzoInPagina(voce: Novita, altreMostranoPrezzo: boolean): string {
+  const testo = testoConfermato(voce.prezzo);
+  if (!testo) return "";
+  if (voce.stagionale && !altreMostranoPrezzo) return "";
+  return testo;
 }
 
 export function elencoNomi(voci: readonly Novita[]): string {

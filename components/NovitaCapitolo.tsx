@@ -1,7 +1,10 @@
 import { Decorazioni } from "@/components/Decorazioni";
+import { BordoProposta, FiocchiProposta } from "@/components/PropostaNatale";
 import { SlotEvPhoto } from "@/components/SlotFrame";
+import { caveat } from "@/components/duc-font";
 import { site } from "@/content/site";
-import { elencoNomi, meseNovita, novitaInElenco, testoConfermato } from "@/data/novita";
+import { elencoNomi, meseNovita, prezzoInPagina, proposteVisibili, testoConfermato } from "@/data/novita";
+import { faseDecorazione } from "@/lib/season";
 import type { SlotVista } from "@/lib/slot-types";
 
 function whatsappTaglio(nome: string): string {
@@ -13,12 +16,15 @@ function whatsappTaglio(nome: string): string {
 }
 
 export async function NovitaCapitolo({ vista }: { vista: SlotVista }) {
-  const voci = novitaInElenco();
+  const fase = await faseDecorazione();
+  const voci = proposteVisibili(fase);
   if (!voci.length) return null;
   const mese = meseNovita();
+  const natale = fase === "natale";
+  const altreMostranoPrezzo = voci.some((voce) => !voce.stagionale && testoConfermato(voce.prezzo));
 
   return (
-    <section id="novita" className="chapter chapter-paper" aria-labelledby="novita-title">
+    <section id="novita" className={`${caveat.variable} chapter chapter-paper`} aria-labelledby="novita-title">
       <Decorazioni dove="paper" />
       <div className="chapter-wrap">
         <span className="rib cap rv">capitolo I · il diario di bordo</span>
@@ -33,20 +39,26 @@ export async function NovitaCapitolo({ vista }: { vista: SlotVista }) {
             const provenienza = testoConfermato(voce.provenienza);
             const peso = testoConfermato(voce.peso);
             const cottura = testoConfermato(voce.cottura);
-            const prezzo = testoConfermato(voce.prezzo);
+            const prezzo = prezzoInPagina(voce, altreMostranoPrezzo);
             const unita = testoConfermato(voce.unita);
             const descrizione = testoConfermato(voce.descrizione, record?.descrizione);
             const meta = descrizione || [peso, cottura].filter(Boolean).join(" · ");
+            const badge = voce.badge ?? (index === 0 ? "Nuovo" : undefined);
             return (
             <article key={voce.id} className={index === 0 ? "ev-card is-next" : "ev-card"}>
-              <SlotEvPhoto
-                id={voce.slot}
-                record={record}
-                indicazioni={vista.indicazioni}
-                badge={index === 0 ? "Nuovo" : undefined}
-                sizes="(max-width: 640px) 100vw, 33vw"
-              />
+              <div className="proposta-foto">
+                <SlotEvPhoto
+                  id={voce.slot}
+                  record={record}
+                  indicazioni={vista.indicazioni}
+                  badge={badge}
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                />
+                {natale ? <FiocchiProposta id={voce.id} /> : null}
+              </div>
+              {natale ? <BordoProposta id={voce.id} /> : null}
               <div className="ev-body">
+                {voce.etichetta ? <span className="proposta-etichetta">{voce.etichetta}</span> : null}
                 {provenienza ? <span className="ev-date">{provenienza}</span> : null}
                 <span className="ev-dish">{nome}</span>
                 {meta ? <span className="ev-meta">{meta}</span> : null}

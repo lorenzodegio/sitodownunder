@@ -3426,20 +3426,21 @@ address {
 }
 .novita-cap span { font-size: 15px; color: var(--testo-muto); }
 .ev-grid.novita-tagli {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
   align-items: stretch;
-  gap: 12px;
+  gap: 28px 18px;
   margin-top: 28px;
-  overflow-x: auto;
+  padding-top: 20px;
+  overflow: visible;
 }
 .novita-tagli > .ev-card {
   display: flex;
   flex-direction: column;
-  flex: 1 0 168px;
-  min-width: 168px;
+  min-width: 0;
   height: auto;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
 }
 .novita-tagli .ev-photo,
 .novita-tagli .ev-photo-empty {
@@ -3471,6 +3472,69 @@ address {
 }
 .novita-tagli .ev-book { padding: 8px 12px 12px; }
 .novita-tagli .ev-book a { min-height: 36px; font-size: 14px; }
+.proposta-foto {
+  position: relative;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+.proposta-neve,
+.proposta-nastro,
+.proposta-fiocco,
+.proposta-stellina {
+  position: absolute;
+  pointer-events: none;
+}
+.proposta-neve {
+  left: 32px;
+  top: -8px;
+  width: calc(100% - 42px);
+  height: 26px;
+  z-index: 3;
+  overflow: visible;
+}
+.proposta-nastro {
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 60px;
+  z-index: 2;
+}
+.proposta-fiocco {
+  left: 24px;
+  top: -15px;
+  width: 34px;
+  height: 20px;
+  z-index: 4;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 1px 1px rgba(30, 40, 43, 0.25));
+}
+.proposta-stellina {
+  z-index: 2;
+  opacity: 0.75;
+}
+.proposta-etichetta {
+  font-family: var(--font-caveat), cursive;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  color: #2f6b4f;
+}
+.ev-photo-inchiostro {
+  background: #1e282b;
+}
+.ev-badge-rosso {
+  background: #b5372e;
+  color: #fffcf4;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+[data-fase="natale"] .novita-tagli .ev-badge {
+  top: 28px;
+  left: 28px;
+}
+.photo-frame.portrait-3-4 {
+  aspect-ratio: 3 / 4;
+}
 .evento-sheet .photo-row { margin-top: 0; grid-template-columns: 1.3fr 1fr 1fr; }
 .evento-sheet .photo-row .photo-frame:not(:first-child) { aspect-ratio: 1 / 1; align-self: end; }
 .evento-sheet .photo-row.aperitivo-foto {
@@ -3586,8 +3650,8 @@ address {
 }
 .anteprima-iframe { width: 100%; height: 80vh; border: 2px solid var(--ink); border-radius: 16px; background: var(--fondo); }
 .anteprima-iframe.mobile { width: min(390px, 100%); }
-@media (max-width: 1000px) {
-  .novita-tagli > .ev-card { flex-basis: 180px; }
+@media (max-width: 640px) {
+  .ev-grid.novita-tagli { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   .tappe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4338,20 +4402,43 @@ html[data-pausa] .natale-lampadina {
   z-index: 2;
 }
 [data-fase="natale"] .novita-tagli > .ev-card {
-  overflow: hidden;
+  overflow: visible;
+  background: #f5f8f9;
+  border: 1px solid #d3dde2;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(30, 40, 43, 0.04), 0 8px 24px -16px rgba(30, 40, 43, 0.25);
 }
-[data-fase="natale"] .novita-tagli .ev-card::after {
+[data-fase="natale"] .novita-tagli > .ev-card.is-next {
+  border: 1px solid #d3dde2;
+}
+[data-fase="natale"] .novita-tagli .ev-card::after,
+[data-fase="natale"] .novita-tagli .ev-card::before {
   content: none;
 }
 [data-fase="natale"] .novita-tagli .ev-body {
-  padding-right: 12px;
+  padding: 16px 16px 0;
+  height: auto;
 }
-[data-fase="natale"] .novita-tagli .ev-card::before {
-  left: 10px;
-  right: auto;
-  top: 10px;
-  width: 34px;
-  height: 20px;
+[data-fase="natale"] .novita-tagli .ev-dish {
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.15;
+  color: #1e282b;
+}
+[data-fase="natale"] .novita-tagli .ev-meta {
+  margin: 8px 0 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3c4a4f;
+}
+[data-fase="natale"] .novita-tagli .ev-book {
+  padding: 0 16px 16px;
+}
+[data-fase="natale"] .novita-tagli .ev-book a {
+  min-height: 46px;
+  font-size: 15px;
+  border-color: #1e282b;
+  color: #1e282b;
 }
 [data-fase="natale"] .ev-card::before,
 [data-fase="natale"] .menu-row::before {
@@ -4420,7 +4507,7 @@ html[data-pausa] .natale-lampadina {
   right: 18px;
 }
 [data-season="inverno"] .novita-tagli .ev-photo::after {
-  left: 54px;
+  content: none;
 }
 [data-season="inverno"] .aperitivo-natale .photo-frame::after {
   content: none;

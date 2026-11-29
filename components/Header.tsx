@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Lucine } from "@/components/Lucine";
 import { MenuMobile } from "@/components/MenuMobile";
 import { showGarden } from "@/data/flags";
-import { novitaInElenco } from "@/data/novita";
+import { proposteVisibili } from "@/data/novita";
 import { site } from "@/content/site";
 import { nataleAttivo } from "@/lib/natale";
 import { faseDecorazione } from "@/lib/season";
@@ -10,7 +10,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 export async function Header() {
   const fase = await faseDecorazione();
-  const novitaVisibile = novitaInElenco().length > 0;
+  const novitaVisibile = proposteVisibili(fase).length > 0;
   const links = site.nav.filter((item) => {
     if (!showGarden && item.href === "/#garden") return false;
     if (item.href === "/#natale" && !nataleAttivo()) return false;

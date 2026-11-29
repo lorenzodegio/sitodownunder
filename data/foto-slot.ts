@@ -1,6 +1,6 @@
 import type { FotoSection } from "@/lib/archivio-shared";
 
-export type FormatoSlot = "4:5" | "4:3" | "1:1";
+export type FormatoSlot = "4:5" | "4:3" | "3:4" | "1:1";
 export type GruppoSlot = "novita" | "aperitivo" | "burger" | "pizza" | "carne" | "natale";
 
 export type FotoSlot = {
@@ -15,8 +15,8 @@ export type FotoSlot = {
   fallbackAlt: string;
   toneLight?: boolean;
   rotate?: "n15" | "p1" | "n1" | "p15";
-  /** In produzione, senza foto: murale, oppure quaderno vuoto per le card novità. */
-  vuoto: "murale" | "quaderno";
+  /** Senza foto: murale, quaderno, oppure fondo inchiostro (niente riquadro vuoto). */
+  vuoto: "murale" | "quaderno" | "inchiostro";
 };
 
 export const GRUPPI_SLOT: readonly { id: GruppoSlot; label: string; anteprima: string }[] = [
@@ -54,6 +54,18 @@ export const FOTO_SLOTS: readonly FotoSlot[] = [
   slot("24", "carne", "carne", "carne", "1:1", "24 · 1:1", "Pulled pork sfilacciato", "/murales/centro-terra.png", centroAlt),
   slot("25", "carne", "carne", "carne", "1:1", "25 · 1:1", "Taglio crudo, marezzatura", "/murales/centro-terra.png", centroAlt),
   slot("26", "novita", "novita", "carne", "4:5", "Foto 26 · costata · 4:5", "La costata del mese, sul tagliere, cuore rosa visibile.", "/murales/centro-terra.png", centroAlt, { vuoto: "quaderno" }),
+  slot(
+    "32",
+    "novita",
+    "novita",
+    "birra",
+    "3:4",
+    "Foto 32 · La Renna Ciuca · 3:4",
+    "La bottiglia intera, etichetta leggibile, fondo scuro.",
+    "/murales/centro-terra.png",
+    "Bottiglia della birra di Natale La Renna Ciuca, Birrificio Du Lac",
+    { vuoto: "inchiostro" },
+  ),
   slot("28", "natale", "natale", "albero", "4:5", "Foto 28 · albero · 4:5", "L'albero addobbato in sala, intero nel quadro.", "/murales/mongolfiera.png", mongolfieraAlt, { vuoto: "quaderno" }),
   slot("29", "natale", "natale", "albero", "4:5", "Foto 29 · albero · 4:5", "L'albero addobbato, un altro angolo della sala.", "/murales/mongolfiera.png", mongolfieraAlt, { vuoto: "quaderno" }),
   slot("30", "natale", "natale", "albero", "4:5", "Foto 30 · albero · 4:5", "L'albero e gli addobbi, da vicino.", "/murales/mongolfiera.png", mongolfieraAlt, { vuoto: "quaderno" }),
