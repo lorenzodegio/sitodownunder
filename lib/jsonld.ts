@@ -1,6 +1,7 @@
 import { homeFaq, type Faq } from "@/data/faq";
 import { natale, nataleFaq } from "@/data/natale";
 import { showGarden } from "@/data/flags";
+import { eccezioniSchema } from "@/data/chiusure";
 import { areaServed, hours, locale, schemaDays } from "@/data/locale";
 import { eventiAttivi } from "@/data/eventi";
 import type { FotoSection, PublicPhoto } from "@/lib/archivio-shared";
@@ -27,6 +28,21 @@ function openingHoursSpecification() {
       closes: clock(end),
     })),
   );
+}
+
+function specialOpeningHoursSpecification(now = new Date()) {
+  return eccezioniSchema(now).flatMap((eccezione) => {
+    const validita = { validFrom: eccezione.dal, validTo: eccezione.al };
+    if (eccezione.ranges.length === 0) {
+      return [{ "@type": "OpeningHoursSpecification", ...validita, opens: "00:00", closes: "00:00" }];
+    }
+    return eccezione.ranges.map(([start, end]) => ({
+      "@type": "OpeningHoursSpecification",
+      ...validita,
+      opens: clock(start),
+      closes: clock(end),
+    }));
+  });
 }
 
 function faqNode(faqs: readonly Faq[], id: string) {
@@ -64,6 +80,8 @@ export function restaurantNode(photos: Record<FotoSection, PublicPhoto[]>, slots
     }
   }
 
+  const speciali = hours ? specialOpeningHoursSpecification() : [];
+
   return {
     "@type": ["Restaurant", "BarOrPub"],
     "@id": `${siteUrl()}/#ristorante`,
@@ -87,6 +105,7 @@ export function restaurantNode(photos: Record<FotoSection, PublicPhoto[]>, slots
     menu: absoluteUrl("/menu"),
     hasMap: locale.hasMap,
     ...(hours ? { openingHoursSpecification: openingHoursSpecification() } : {}),
+    ...(speciali.length ? { specialOpeningHoursSpecification: speciali } : {}),
     sameAs: [locale.instagram],
     areaServed: areaServed.map((area) => ({ "@type": area.type, name: area.name })),
   };

@@ -2,9 +2,14 @@ import { CosaDelGiorno } from "@/components/CosaDelGiorno";
 import { Faro } from "@/components/Faro";
 import { Decorazioni } from "@/components/Decorazioni";
 import { HoursTable } from "@/components/HoursTable";
+import { OrariFeste } from "@/components/OrariFeste";
 import { site } from "@/content/site";
+import { schedaFeste, settimanaOre } from "@/data/chiusure";
 
 export async function Info() {
+  const settimana = settimanaOre();
+  const scheda = schedaFeste();
+
   return (
     <section id="info" className="section section-sea" aria-labelledby="info-title">
       <Decorazioni dove="info" />
@@ -20,7 +25,7 @@ export async function Info() {
         </div>
         <CosaDelGiorno variant="breve" />
         <div className="info-grid">
-          <HoursTable />
+          <HoursTable iniziale={settimana} />
           <div className="rv contacts">
             <div>
               <div className="contact-label">{site.info.phoneLabel}</div>
@@ -44,6 +49,7 @@ export async function Info() {
                 </a>
               </div>
             </div>
+            <OrariFeste iniziale={scheda} />
             <div>
               <div className="contact-label">{site.info.socialLabel}</div>
               <a className="ig-link" href={site.instagram.url}>

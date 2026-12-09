@@ -1,7 +1,7 @@
 import { romeToday, romeWeekday } from "@/data/calendario";
+import { oreDelGiorno } from "@/data/chiusure";
 import { aperitivoDomenica, aperitivoDomenicaVisibile } from "@/data/format";
 import { eventiAttivi, prossimoMartedi } from "@/data/eventi";
-import { hours } from "@/data/locale";
 import { nataleAttivo } from "@/lib/natale";
 
 export type MomentoId = "evento" | "pranzo" | "nonna" | "aperitivo-domenica" | "natale" | "ape-cena";
@@ -54,7 +54,10 @@ function attivo(id: MomentoId, now: Date): boolean {
   if (id === "evento") {
     return eventiAttivi(now).some((evento) => evento.date.some((giorno) => giorno.data === today));
   }
-  if (id === "pranzo") return weekday >= 1 && weekday <= 5 && minutes < 15 * 60;
+  const ore = oreDelGiorno(today, weekday);
+  const haPranzo = ore.some(([start]) => start < 18 * 60);
+  const haSera = ore.some(([start]) => start >= 18 * 60);
+  if (id === "pranzo") return haPranzo && weekday >= 1 && weekday <= 5 && minutes < 15 * 60;
   if (id === "nonna") {
     const prossimo = prossimoMartedi(now);
     if (!prossimo) return false;
@@ -62,13 +65,13 @@ function attivo(id: MomentoId, now: Date): boolean {
     return prossimo.data === giornoDopo(today);
   }
   if (id === "aperitivo-domenica") {
-    return weekday === 0 && aperitivoDomenicaVisibile() && minutes >= 18 * 60 && minutes < 20 * 60;
+    return haSera && weekday === 0 && aperitivoDomenicaVisibile() && minutes >= 18 * 60 && minutes < 20 * 60;
   }
   if (id === "natale") {
-    if (!nataleAttivo(now) || romeToday(now) > "2026-12-23") return false;
-    return hours[weekday]?.some(([start]) => start >= 18 * 60) ?? false;
+    if (!nataleAttivo(now) || today > "2026-12-23") return false;
+    return haSera;
   }
-  return hours[weekday]?.some(([start]) => start >= 18 * 60) ?? false;
+  return haSera;
 }
 
 export function scegliMomento(now = new Date()): MomentoId | null {
