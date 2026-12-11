@@ -1,5 +1,5 @@
 import { homeFaq, type Faq } from "@/data/faq";
-import { natale, nataleFaq } from "@/data/natale";
+import { natale } from "@/data/natale";
 import { showGarden } from "@/data/flags";
 import { areaServed, hours, locale, schemaDays } from "@/data/locale";
 import { aperitivoNatale, eventiAttivi, ID_APERITIVO_NATALE } from "@/data/eventi";
@@ -99,7 +99,7 @@ export function aperitivoNataleEvent(now = new Date()) {
   const giorno = evento.next.data;
   return {
     "@type": "Event",
-    "@id": `${siteUrl()}/#${evento.id}`,
+    "@id": `${siteUrl()}/eventi#${evento.id}`,
     name: evento.titolo,
     startDate: `${giorno}T${inizio}:00+01:00`,
     endDate: `${giorno}T${fine}:00+01:00`,
@@ -111,7 +111,7 @@ export function aperitivoNataleEvent(now = new Date()) {
       "@type": "Offer",
       price: evento.next.amount,
       priceCurrency: "EUR",
-      url: `${siteUrl()}/#${evento.id}`,
+      url: `${siteUrl()}/eventi#${evento.id}`,
     },
   };
 }
@@ -124,7 +124,7 @@ function martediEvents(photos: Record<FotoSection, PublicPhoto[]>) {
       const photo = day.foto || photos.martedi[index]?.src;
       return {
         "@type": "Event",
-        "@id": `${siteUrl()}/#${evento.id}-${day.data}`,
+        "@id": `${siteUrl()}/eventi#${evento.id}-${day.data}`,
         name: `${evento.titolo}: ${day.piatto}`,
         startDate: day.data,
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -149,24 +149,36 @@ function martediEvents(photos: Record<FotoSection, PublicPhoto[]>) {
           price: day.amount,
           priceCurrency: "EUR",
           availability: "https://schema.org/LimitedAvailability",
-          url: `${siteUrl()}/#prossimamente`,
+          url: `${siteUrl()}/eventi#prossimamente`,
         },
       };
     }),
   );
 }
 
-export function homeJsonLd(photos: Record<FotoSection, PublicPhoto[]>, slots: SlotRecord[] = []) {
+/** Il solo nodo Restaurant del sito: sta nel layout, tutte le pagine lo hanno. */
+export function restaurantJsonLd(photos: Record<FotoSection, PublicPhoto[]>, slots: SlotRecord[] = []) {
+  return { "@context": "https://schema.org", ...restaurantNode(photos, slots) };
+}
+
+export function eventiJsonLd(photos: Record<FotoSection, PublicPhoto[]>) {
   const aperitivo = aperitivoNataleEvent();
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      restaurantNode(photos, slots),
-      ...martediEvents(photos),
-      ...(aperitivo ? [aperitivo] : []),
-      faqNode(homeFaq, `${siteUrl()}/#faq`),
-    ],
+    "@graph": [breadcrumb("Eventi e aperitivi", "/eventi"), ...martediEvents(photos), ...(aperitivo ? [aperitivo] : [])],
   };
+}
+
+/** FAQPage sta solo qui. */
+export function contattiJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [breadcrumb("Orari e contatti", "/contatti"), faqNode(homeFaq, `${siteUrl()}/contatti#faq`)],
+  };
+}
+
+export function pranzoJsonLd() {
+  return { "@context": "https://schema.org", "@graph": [breadcrumb("Pranzo", "/pranzo")] };
 }
 
 export function breadcrumb(name: string, path: string) {
@@ -191,22 +203,18 @@ export function nataleJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      breadcrumb("Cene di Natale", "/cene-di-natale"),
       ...(aperitivo ? [aperitivo] : []),
-      {
-        "@type": "Restaurant",
-        "@id": `${siteUrl()}/#ristorante`,
-        name: locale.name,
-        makesOffer: natale.proposte.map((proposta) => ({
-          "@type": "Offer",
-          name: proposta.nome,
-          description: proposta.frase,
-          price: proposta.prezzo,
-          priceCurrency: "EUR",
-          availabilityEnds: "2026-12-31",
-          url: absoluteUrl("/cene-di-natale"),
-        })),
-      },
-      faqNode(nataleFaq, `${siteUrl()}/cene-di-natale#faq`),
+      ...natale.proposte.map((proposta) => ({
+        "@type": "Offer",
+        name: proposta.nome,
+        description: proposta.frase,
+        price: proposta.prezzo,
+        priceCurrency: "EUR",
+        availabilityEnds: "2026-12-31",
+        url: absoluteUrl("/cene-di-natale"),
+        offeredBy: { "@id": `${siteUrl()}/#ristorante` },
+      })),
     ],
   };
 }

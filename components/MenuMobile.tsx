@@ -2,23 +2,20 @@
 
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-
-export type VoceMenu = {
-  href: string;
-  label: string;
-  evidenza?: boolean;
-};
+import type { VoceMobile } from "@/lib/navigazione";
 
 type Azione = { href: string; label: string };
 
-const DESKTOP = "(min-width: 761px)";
+const DESKTOP = "(min-width: 901px)";
 
 export function MenuMobile({
   voci,
+  motto,
   chiama,
   whatsapp,
 }: {
-  voci: readonly VoceMenu[];
+  voci: readonly VoceMobile[];
+  motto: string;
   chiama: Azione;
   whatsapp: Azione;
 }) {
@@ -84,7 +81,7 @@ export function MenuMobile({
   function vai(event: MouseEvent<HTMLAnchorElement>) {
     const hash = event.currentTarget.hash;
     setAperto(false);
-    if (!hash) return;
+    if (!hash || event.currentTarget.pathname !== window.location.pathname) return;
     const destinazione = document.getElementById(hash.slice(1));
     if (!destinazione) return;
     event.preventDefault();
@@ -115,18 +112,21 @@ export function MenuMobile({
             key={voce.href}
             href={voce.href}
             className={voce.evidenza ? "menu-mobile-voce is-natale" : "menu-mobile-voce"}
+            download={voce.scarica ? "" : undefined}
             onClick={vai}
           >
-            {voce.label}
+            <span>{voce.label}</span>
+            {voce.nota ? <span className="menu-mobile-nota">{voce.nota}</span> : null}
           </a>
         ))}
       </nav>
+      <p className="menu-mobile-motto">{motto}</p>
       <div className="menu-mobile-azioni">
-        <a className="pill btn-ghost menu-mobile-azione" href={chiama.href}>
-          {chiama.label}
-        </a>
         <a className="pill btn-solid menu-mobile-azione" href={whatsapp.href}>
           {whatsapp.label}
+        </a>
+        <a className="pill btn-ghost menu-mobile-azione" href={chiama.href}>
+          {chiama.label}
         </a>
       </div>
     </div>

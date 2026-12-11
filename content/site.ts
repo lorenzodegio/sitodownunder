@@ -248,7 +248,7 @@ export const site = {
       { name: "E altro", text: "Hot dog, club sandwich e taglieri." },
     ],
     takeaway: "Serata divano? L’asporto è sempre attivo: chiami, passi, sparisci.",
-    pdfLabel: "Scarica PDF",
+    pdfLabel: "Scarica il menù PDF",
     pdfHref: "/menu/pdf",
   },
   garden: {

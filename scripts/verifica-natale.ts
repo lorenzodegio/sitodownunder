@@ -10,6 +10,7 @@ const env = process.env;
 const originale = { VERCEL_ENV: env.VERCEL_ENV, NATALE_ATTIVO: env.NATALE_ATTIVO };
 const dicembre = new Date("2026-12-15T12:00:00+01:00");
 const capodanno = new Date("2027-01-01T00:30:00+01:00");
+const dopoBefana = new Date("2027-01-07T00:30:00+01:00");
 
 function imposta(vercel: string | undefined, attivo: string | undefined) {
   if (vercel === undefined) delete env.VERCEL_ENV;
@@ -30,10 +31,12 @@ try {
   assert.equal(nataleAttivo(dicembre), true, "preview senza variabile");
 
   imposta("production", "1");
-  assert.equal(nataleAttivo(capodanno), false, "1 gennaio in production");
+  assert.equal(nataleAttivo(capodanno), true, "1 gennaio in production: fino al 6 gennaio resta");
+  assert.equal(nataleAttivo(new Date("2027-01-06T23:30:00+01:00")), true, "6 gennaio sera, ancora accesa");
+  assert.equal(nataleAttivo(dopoBefana), false, "7 gennaio in production");
 
   imposta("preview", "1");
-  assert.equal(nataleAttivo(capodanno), false, "1 gennaio in preview");
+  assert.equal(nataleAttivo(dopoBefana), false, "7 gennaio in preview");
 
   imposta("preview", "1");
   assert.equal(presentaMomento(new Date("2026-12-15T12:00:00+01:00"))?.id, "pranzo", "a pranzo resta il pranzo");

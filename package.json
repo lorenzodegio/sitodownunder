@@ -10,7 +10,8 @@
     "postinstall": "node scripts/patch-next-font.js",
     "build": "node scripts/patch-next-font.js && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node scripts/esegui-verifiche.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^19.1.0",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.4",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.2"
   }
 }

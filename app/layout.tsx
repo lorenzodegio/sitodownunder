@@ -8,7 +8,10 @@ import { themeStyle } from "@/data/theme";
 import { indexingEnabled, siteUrl } from "@/lib/site-url";
 import { activeSeason } from "@/lib/season";
 import { Analytics } from "@vercel/analytics/next";
+import { JsonLd } from "@/components/JsonLd";
 import { NeveCaduta } from "@/components/NeveCaduta";
+import { loadPublicPhotos, loadSlotArchivio, slotPubblicati } from "@/lib/blob-archive";
+import { restaurantJsonLd } from "@/lib/jsonld";
 import { PausaAnimazioni } from "@/components/PausaAnimazioni";
 import { faseDecorazione } from "@/lib/season";
 import "./globals.css";
@@ -67,6 +70,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const season = await activeSeason();
   const stagione = leggiStagione(season);
   const fase = await faseDecorazione();
+  const [photos, slots] = await Promise.all([loadPublicPhotos(), loadSlotArchivio()]);
   return (
     <html
       lang="it"
@@ -76,6 +80,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${rokkitt.variable} ${instrumentSerif.variable} ${dmSans.variable} ${caveat.variable}`}
     >
       <body>
+        <JsonLd data={restaurantJsonLd(photos, slotPubblicati(slots))} />
         {children}
         {stagione?.decorazioni.tipo === "neve" ? <NeveCaduta /> : null}
         <PausaAnimazioni />

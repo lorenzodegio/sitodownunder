@@ -7,8 +7,10 @@ import type { SlotVista } from "@/lib/slot-types";
 
 const bubbles = ["b1", "b2", "b3", "b4", "b5"] as const;
 
-export async function Menu({ vista }: { vista: SlotVista }) {
+export async function Menu({ vista, livello = "h2" }: { vista: SlotVista; livello?: "h1" | "h2" }) {
   const pdf = await getMenuPdfUrl();
+  const Titolo = livello;
+  const Voce = livello === "h1" ? "h2" : "h3";
 
   return (
     <section id="menu" className="section-sea section-menu" aria-labelledby="menu-title">
@@ -20,9 +22,22 @@ export async function Menu({ vista }: { vista: SlotVista }) {
         <div className="head">
           <div className="head-copy">
             <span className="rib cap rv">{site.menu.kicker}</span>
-            <h2 id="menu-title" className="display rv">
+            <Titolo id="menu-title" className="display rv">
               {site.menu.title}
-            </h2>
+            </Titolo>
+            {pdf ? (
+              <div className="menu-pdf-cima">
+                <a className="pdf-btn" href={site.menu.pdfHref} download>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 4v11" />
+                    <path d="M7 10l5 5 5-5" />
+                    <path d="M5 20h14" />
+                  </svg>
+                  {site.menu.pdfLabel}
+                </a>
+                <span>Burger, pizze, carne, cocktail e tutto il resto.</span>
+              </div>
+            ) : null}
           </div>
           <Polpo />
         </div>
@@ -32,7 +47,7 @@ export async function Menu({ vista }: { vista: SlotVista }) {
             return (
               <div key={item.name} className={foto ? "row rv menu-row is-spinta has-photo" : "row rv menu-row"}>
                 <span className="menu-num">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="menu-name">{item.name}</h3>
+                <Voce className="menu-name">{item.name}</Voce>
                 {item.text ? (
                   <p className="menu-text">
                     {item.text}{" "}
@@ -72,16 +87,6 @@ export async function Menu({ vista }: { vista: SlotVista }) {
         </div>
         <div className="menu-foot rv">
           <p>{site.menu.takeaway}</p>
-          {pdf ? (
-            <a className="pdf-btn" href={site.menu.pdfHref}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 4v11" />
-                <path d="M7 10l5 5 5-5" />
-                <path d="M5 20h14" />
-              </svg>
-              {site.menu.pdfLabel}
-            </a>
-          ) : null}
         </div>
       </div>
     </section>

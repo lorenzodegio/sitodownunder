@@ -73,7 +73,7 @@ export default async function CeneDiNatalePage() {
           {aperitivo ? <AperitivoNatale evento={aperitivo} /> : null}
           <p className="local-links">
             <Link href="/">Torna alla home</Link>
-            <Link href="/#natale">I tre menù</Link>
+            <Link href="/eventi">Eventi e aperitivi</Link>
           </p>
         </div>
       </article>

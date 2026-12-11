@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     images = [];
   }
-  const pages = ["/", "/menu", ...pagineLocali.map((page) => `/${page.slug}`)];
+  const pages = ["/", "/menu", "/pranzo", "/eventi", "/contatti", ...pagineLocali.map((page) => `/${page.slug}`)];
   if (nataleAttivo()) pages.push("/cene-di-natale");
   return pages.map((path) => ({
     url: `${siteUrl()}${path === "/" ? "/" : path}`,

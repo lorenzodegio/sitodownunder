@@ -153,7 +153,7 @@ export function CeneNatale({ albero = null }: { albero?: SlotRecord | null }) {
 
         {aperitivoNatale() ? (
           <p className="natale-aperitivo">
-            <Link href={`/#${ID_APERITIVO_NATALE}`}>
+            <Link href={`#${ID_APERITIVO_NATALE}`}>
               E domenica 20 dicembre, dalle 18 alle 20: l&apos;aperitivo di Natale a buffet, 15 € →
             </Link>
           </p>
