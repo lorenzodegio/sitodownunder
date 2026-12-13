@@ -1,13 +1,17 @@
-import type { ReactNode } from "react";
 import { CosaDelGiorno } from "@/components/CosaDelGiorno";
 import { Faro } from "@/components/Faro";
 import { Decorazioni } from "@/components/Decorazioni";
 import { HoursTable } from "@/components/HoursTable";
+import { OrariFeste } from "@/components/OrariFeste";
 import { site } from "@/content/site";
+import { schedaFeste, settimanaOre } from "@/data/chiusure";
 import { whatsappLink } from "@/lib/whatsapp";
 
-export async function Info({ livello = "h2", children }: { livello?: "h1" | "h2"; children?: ReactNode }) {
+export async function Info({ livello = "h2" }: { livello?: "h1" | "h2" }) {
   const Titolo = livello;
+  const settimana = settimanaOre();
+  const scheda = schedaFeste();
+
   return (
     <section id="info" className="section section-sea" aria-labelledby="info-title">
       <Decorazioni dove="info" />
@@ -24,8 +28,8 @@ export async function Info({ livello = "h2", children }: { livello?: "h1" | "h2"
         <CosaDelGiorno variant="breve" />
         <div className="info-grid">
           <div className="info-orari">
-            <HoursTable />
-            {children}
+            <HoursTable iniziale={settimana} />
+            <OrariFeste iniziale={scheda} />
           </div>
           <div className="rv contacts">
             <div>
