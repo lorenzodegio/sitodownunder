@@ -10,7 +10,8 @@ const TAPPE = [
   { nastro: "60' · si rientra", titolo: "Caffè e via", testo: "Giro del mondo completato, Fogg muto." },
 ] as const;
 
-export function Pranzo() {
+export function Pranzo({ livello = "h2" }: { livello?: "h1" | "h2" }) {
+  const Titolo = livello;
   return (
     <section id="pranzo" className="section-tight ground-biglietto" aria-labelledby="pranzo-title">
       <Decorazioni dove="pranzo" />
@@ -18,9 +19,9 @@ export function Pranzo() {
         <div className="head">
           <div className="head-copy">
             <span className="rib cap rv">{site.pranzo.kicker}</span>
-            <h2 id="pranzo-title" className="display rv w-820">
+            <Titolo id="pranzo-title" className="display rv w-820">
               {site.pranzo.title}
-            </h2>
+            </Titolo>
             <p className="sub rv w-600 on-dark">{site.pranzo.lead}</p>
           </div>
           <Murale

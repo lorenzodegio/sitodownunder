@@ -1,27 +1,73 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Murale } from "@/components/Murale";
-import { TimbroCarpeDiem } from "@/components/TimbroCarpeDiem";
+import { site, type Weekday } from "@/content/site";
+import { hoursPlaceholder, locale } from "@/data/locale";
 import { pagineLocali } from "@/data/pagine-locali";
-import { locale } from "@/data/locale";
-import { site } from "@/content/site";
+import { formatDayRanges } from "@/lib/opening";
 
 const tilts = ["tilt-2", "tilt-15", "tilt-n1"] as const;
+const BREVI = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"] as const;
+
+/** Giorni di fila con gli stessi orari stanno su una riga: «Mar–Gio». */
+function righeOrari(): { giorni: string; ore: string }[] {
+  if (!site.hours) return [{ giorni: "Orari", ore: hoursPlaceholder }];
+  const righe: { da: number; a: number; ore: string }[] = [];
+  for (const day of site.hoursOrder) {
+    const ore = formatDayRanges(site.hours[day as Weekday]);
+    const ultima = righe.at(-1);
+    if (ultima && ultima.ore === ore) ultima.a = day;
+    else righe.push({ da: day, a: day, ore });
+  }
+  return righe.map((riga) => ({
+    giorni: riga.da === riga.a ? site.dayNames[riga.da] : `${BREVI[riga.da]}–${BREVI[riga.a]}`,
+    ore: riga.ore,
+  }));
+}
 
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-lines">
-        {site.footer.lines.map((line, index) => (
-          <span key={line} className={`rib rib-lg ${tilts[index]}`}>
-            {line}
-          </span>
-        ))}
+      <div className="footer-colonne">
+        <div className="footer-col footer-contatti">
+          <h2 className="footer-titolo">I nostri contatti</h2>
+          <p>
+            Chiama o scrivi:{" "}
+            <a className="footer-link" href={site.phone.tel}>
+              {site.phone.display}
+            </a>
+          </p>
+          <p>
+            Vieni a trovarci:
+            <br />
+            <a className="footer-link" href={locale.hasMap}>
+              {locale.addressFull}
+            </a>
+          </p>
+        </div>
+        <div className="footer-col footer-marchio">
+          <Image className="footer-logo" src="/logo-duc.svg" alt="Logo Down Under Cafè" width={120} height={120} unoptimized />
+          <a className="footer-link" href={site.instagram.url}>
+            {site.instagram.handle}
+          </a>
+        </div>
+        <div className="footer-col footer-orari">
+          <h2 className="footer-titolo">Orari</h2>
+          <dl>
+            {righeOrari().map((riga) => (
+              <div key={riga.giorni} className="footer-orario">
+                <dt>{riga.giorni}</dt>
+                <dd>{riga.ore}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-      <TimbroCarpeDiem />
-      <p className="footer-note">{site.footer.note}</p>
-      <address className="footer-legal">
-        <a href={locale.hasMap}>{locale.nap}</a>
-      </address>
+      <p className="footer-legal">
+        {locale.legalName}
+        {" · "}P. IVA {locale.vat}
+        {" · "}PEC <a href={`mailto:${locale.pec}`}>{locale.pec}</a>
+      </p>
       <nav className="footer-local" aria-label="Pagine locali">
         <p>Ci trovi vicino a…</p>
         <ul>
@@ -30,18 +76,16 @@ export function Footer() {
               <Link href={`/${page.slug}`}>{page.navLabel}</Link>
             </li>
           ))}
-          <li>
-            <Link href="/menu">Menù</Link>
-          </li>
         </ul>
       </nav>
-      <p className="footer-legal">
-        {locale.legalName}
-        <br />
-        P. IVA {locale.vat}
-        {" · "}
-        PEC <a href={`mailto:${locale.pec}`}>{locale.pec}</a>
-      </p>
+      <div className="footer-lines">
+        {site.footer.lines.map((line, index) => (
+          <span key={line} className={`rib rib-lg ${tilts[index]}`}>
+            {line}
+          </span>
+        ))}
+      </div>
+      <p className="footer-note">{site.footer.note}</p>
       <details className="toilettes-egg">
         <summary>C’è anche scritto sul muro</summary>
         <Murale

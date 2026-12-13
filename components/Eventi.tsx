@@ -1,22 +1,23 @@
+import Link from "next/link";
 import { Decorazioni } from "@/components/Decorazioni";
 import { site } from "@/content/site";
 import { capitolo } from "@/lib/capitoli";
 import { nataleAttivo } from "@/lib/natale";
 
-export function Eventi() {
+export function Eventi({ capitoloVisibile = true }: { capitoloVisibile?: boolean }) {
   return (
     <section id="eventi" className="section" aria-labelledby="eventi-title">
       <Decorazioni dove="feste" />
       <div className="wrap eventi-grid">
         <div className="rv">
-          <span className="rib cap">{capitolo("eventi")} · dalla Terra alla Luna</span>
+          {capitoloVisibile ? <span className="rib cap">{capitolo("eventi")} · dalla Terra alla Luna</span> : null}
           <h2 id="eventi-title" className="display display-event">
             {site.eventi.title}
           </h2>
           <p className="prose-lg prose-mutedL">{site.eventi.text}</p>
           {nataleAttivo() ? (
             <p className="prose-lg">
-              <a href="#natale">A dicembre ci sono i menù di Natale per gruppi →</a>
+              <Link href="/cene-di-natale">A dicembre ci sono i menù di Natale per gruppi →</Link>
             </p>
           ) : null}
           <div className="chips">
