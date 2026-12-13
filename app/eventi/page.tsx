@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Eventi } from "@/components/Eventi";
 import { JsonLd } from "@/components/JsonLd";
+import { OrariFesteSezione } from "@/components/OrariFesteSezione";
 import { Prossimamente } from "@/components/Prossimamente";
 import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/content/site";
@@ -36,6 +37,7 @@ export default async function EventiPage() {
         {ape ? <p className="pagina-lead">{ape.text}</p> : null}
       </header>
       <Prossimamente photos={photos.martedi} vista={vista} />
+      <OrariFesteSezione />
       <Eventi capitoloVisibile={false} />
     </SiteFrame>
   );

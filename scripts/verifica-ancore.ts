@@ -14,6 +14,7 @@ assert.equal(vai("#pranzo"), "/pranzo");
 assert.equal(vai("#eventi"), "/eventi");
 assert.equal(vai("#prossimamente"), "/eventi");
 assert.equal(vai("#info"), "/contatti");
+assert.equal(vai("#orari-feste"), "/contatti#orari-feste");
 assert.equal(vai("#natale"), "/cene-di-natale");
 assert.equal(vai("#natale", false), "/eventi", "a Natale spento si va sugli eventi");
 assert.equal(vai("#format-nonna"), "/eventi#format-nonna");

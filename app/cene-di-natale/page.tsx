@@ -6,6 +6,7 @@ import { CeneNatale } from "@/components/CeneNatale";
 import { GalleriaAlbero } from "@/components/FotoNatale";
 import { aperitivoNatale } from "@/data/eventi";
 import { JsonLd } from "@/components/JsonLd";
+import { OrariFesteSezione } from "@/components/OrariFesteSezione";
 import { SiteFrame } from "@/components/SiteFrame";
 import { natale, nataleFaq } from "@/data/natale";
 import { nataleJsonLd } from "@/lib/jsonld";
@@ -57,6 +58,7 @@ export default async function CeneDiNatalePage() {
       </article>
       <GalleriaAlbero foto={albero} />
       <CeneNatale albero={albero[0] ?? null} />
+      <OrariFesteSezione />
       <article className="local-page">
         <div className="local-wrap">
           <p>

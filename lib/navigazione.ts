@@ -60,6 +60,7 @@ export const ANCORE_VECCHIE: Readonly<Record<string, string>> = {
   "format-domenica": "/eventi#format-domenica",
   "aperitivo-natale-2026": "/eventi#aperitivo-natale-2026",
   info: "/contatti",
+  "orari-feste": "/contatti#orari-feste",
   zona: "/contatti#zona",
   faq: "/contatti#faq",
   natale: URL_NATALE,
