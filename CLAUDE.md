@@ -15,10 +15,10 @@ npm install          # Node >= 20; su main c'è anche un postinstall (scripts/pa
 npm run dev          # http://localhost:3000, admin su /admin (utente admin, password ADMIN_PASSWORD)
 npm run lint         # next lint (deprecato in Next 16, per ora funziona)
 npm run build        # deve finire senza errori prima di ogni PR
-npx tsx scripts/verifica-*.ts   # "test": script di verifica con node:assert
+npm test             # lancia tutti gli scripts/verifica-*.ts con tsx (node:assert)
 ```
 
-Non esiste `npm test`. I test sono gli script `scripts/verifica-*.ts` (Natale, martedì, fase, proposte, chiusure…), da lanciare uno per uno con `tsx`, che non è tra le dipendenze.
+I test sono gli script `scripts/verifica-*.ts` (Natale, martedì, fase, proposte, chiusure, ancore, pagine…). `npm test` li lancia tutti con `tsx` (devDependency) tramite `scripts/esegui-verifiche.mjs` e si ferma al primo che fallisce. Arriva con la multipagina: prima di quel merge si lanciano a mano con `npx tsx`.
 
 ## Mappa del codice
 
@@ -48,8 +48,15 @@ I valori stanno solo su Vercel e in `.env.local`, che non si apre e non si stamp
 ## Flusso git
 
 - Si parte sempre da `dev` aggiornato: `git checkout dev && git pull`.
-- Branch `feat/<nome>` o `fix/<nome>`; PR verso `dev`.
-- **Mai push su `main`, mai merge, mai force push.** Il merge lo fa Lorenzo.
+- Branch `feat/<nome>`, `fix/<nome>` o `chore/<nome>`; PR verso `dev`.
+- **Mai push diretti su `main` o `dev`, mai force push.**
+- **Merge verso `dev`: li fa Claude**, solo con `gh pr merge`, e solo quando:
+  1. la PR ha base `dev` (controlla con `gh pr view <n> --json baseRefName`);
+  2. i controlli della PR sono verdi (`gh pr checks <n>`), build di Vercel compresa;
+  3. Claude ha già mandato a Lorenzo in chat il link di preview di Vercel di quella PR.
+- Metodo: **merge commit** (`gh pr merge <n> --merge`) solo per le PR che riallineano `dev` a `main` («Riallinea dev a main»); **squash** (`gh pr merge <n> --squash`) per tutte le altre. Mai `--admin`, mai `--auto`, mai `--delete-branch` senza che Lorenzo lo chieda.
+- **Merge verso `main`: solo Lorenzo.** Claude non unisce, non approva e non apre in automatico PR verso `main`.
+- Se un controllo fallisce o la preview non risponde, niente merge: si sistema sul branch e si riprova.
 - Modifiche non committate o branch lasciati da altri: non si toccano, si segnalano.
 - Messaggi di commit in italiano, una frase che dice cosa cambia per chi usa il sito.
 
