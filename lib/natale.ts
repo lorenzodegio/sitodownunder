@@ -1,20 +1,12 @@
-import { romeNow } from "@/lib/opening";
-
-const SCADENZA = 20261231;
-
-/** Giorno di Roma come numero AAAAMMGG, con l’orologio di `romeNow`. */
-function giornoRoma(now: Date): number {
-  const clock = romeNow(now);
-  return clock.getFullYear() * 10000 + (clock.getMonth() + 1) * 100 + clock.getDate();
-}
+import { fineNatale, giornoRomaISO } from "@/lib/fase";
 
 /**
- * Sezione "Cene di Natale".
+ * Pagina "Cene di Natale", voce in navbar e card del giorno.
  * Preview e sviluppo: accesa. Production: accesa solo con NATALE_ATTIVO=1.
- * Dopo il 31 dicembre 2026, fuso Europe/Rome, si spegne comunque.
+ * Dopo la fine del Natale (6 gennaio 2027, o NEXT_PUBLIC_NATALE_FINE), fuso Europe/Rome, si spegne comunque.
  */
-export function nataleAttivo(now: Date = new Date()): boolean {
-  if (giornoRoma(now) > SCADENZA) return false;
+export function nataleAttivo(now: Date = new Date(), fine: string = fineNatale()): boolean {
+  if (giornoRomaISO(now) > fine) return false;
   if (process.env.VERCEL_ENV !== "production") return true;
   return process.env.NATALE_ATTIVO === "1";
 }

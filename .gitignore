@@ -9,3 +9,4 @@ _design
 .env*.local
 .env*
 !.env.example
+.claude/settings.local.json

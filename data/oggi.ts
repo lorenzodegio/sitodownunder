@@ -1,7 +1,7 @@
 import { romeToday, romeWeekday } from "@/data/calendario";
+import { oreDelGiorno } from "@/data/chiusure";
 import { aperitivoDomenica, aperitivoDomenicaVisibile } from "@/data/format";
 import { eventiAttivi, ID_APERITIVO_NATALE, prossimoMartedi } from "@/data/eventi";
-import { hours } from "@/data/locale";
 import { nataleAttivo } from "@/lib/natale";
 
 export type MomentoId = "evento" | "pranzo" | "nonna" | "aperitivo-domenica" | "natale" | "ape-cena";
@@ -56,7 +56,10 @@ function attivo(id: MomentoId, now: Date): boolean {
       (evento) => evento.id !== ID_APERITIVO_NATALE && evento.date.some((giorno) => giorno.data === today),
     );
   }
-  if (id === "pranzo") return weekday >= 1 && weekday <= 5 && minutes < 15 * 60;
+  const ore = oreDelGiorno(today, weekday);
+  const haPranzo = ore.some(([start]) => start < 18 * 60);
+  const haSera = ore.some(([start]) => start >= 18 * 60);
+  if (id === "pranzo") return haPranzo && weekday >= 1 && weekday <= 5 && minutes < 15 * 60;
   if (id === "nonna") {
     const prossimo = prossimoMartedi(now);
     if (!prossimo) return false;
@@ -64,13 +67,13 @@ function attivo(id: MomentoId, now: Date): boolean {
     return prossimo.data === giornoDopo(today);
   }
   if (id === "aperitivo-domenica") {
-    return weekday === 0 && aperitivoDomenicaVisibile() && minutes >= 18 * 60 && minutes < 20 * 60;
+    return haSera && weekday === 0 && aperitivoDomenicaVisibile() && minutes >= 18 * 60 && minutes < 20 * 60;
   }
   if (id === "natale") {
-    if (!nataleAttivo(now) || romeToday(now) > "2026-12-23") return false;
-    return hours[weekday]?.some(([start]) => start >= 18 * 60) ?? false;
+    if (!nataleAttivo(now) || today > "2026-12-23") return false;
+    return haSera;
   }
-  return hours[weekday]?.some(([start]) => start >= 18 * 60) ?? false;
+  return haSera;
 }
 
 function seraAperitivoNatale(now: Date): boolean {
@@ -93,7 +96,7 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
       kicker: stasera ? "Stasera" : "Domani",
       titolo: "L'aperitivo di Natale",
       testo: "Aperitivo a buffet, prima consumazione, pandoro e panettone. 15 €.",
-      href: `#${ID_APERITIVO_NATALE}`,
+      href: `/eventi#${ID_APERITIVO_NATALE}`,
       cta: "Vedi la serata",
     };
   }
@@ -112,7 +115,7 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
       kicker: "Oggi",
       titolo: trovato?.evento.titolo ?? "Stasera",
       testo: trovato ? `${trovato.giorno.piatto}.${nonna ? ` ${FORMULA_NONNA}` : ""}` : "C’è una data in calendario.",
-      href: "#prossimamente",
+      href: "/eventi#prossimamente",
       cta: "Vedi la serata",
     };
   }
@@ -126,7 +129,7 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
       testo: elenco
         ? `${elenco}. Primo + secondo con contorno da 14€.`
         : "Primo + secondo con contorno da 14€. Primi e secondi da 7€.",
-      href: "#pranzo",
+      href: "/pranzo",
       cta: "Guarda il menù",
     };
   }
@@ -139,7 +142,7 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
       kicker: domani ? "Domani" : "Stasera",
       titolo: "Dalla nonna",
       testo: prossimo ? `${prossimo.piatto}. ${FORMULA_NONNA}` : FORMULA_NONNA,
-      href: "#format-nonna",
+      href: "/eventi#format-nonna",
       cta: "I martedì della nonna",
     };
   }
@@ -150,7 +153,7 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
       kicker: "Domenica",
       titolo: aperitivoDomenica.titolo,
       testo: `${aperitivoDomenica.orario} · ${aperitivoDomenica.include} · ${aperitivoDomenica.prezzo}`,
-      href: "#format-domenica",
+      href: "/eventi#format-domenica",
       cta: "Prenota",
     };
   }
@@ -161,7 +164,7 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
       kicker: "Dicembre",
       titolo: "Cene di Natale",
       testo: "Tre menù per gruppi, da 20€. Almeno 10 persone.",
-      href: "#natale",
+      href: "/cene-di-natale",
       cta: "Prenota per dicembre",
     };
   }
@@ -171,7 +174,93 @@ export function presentaMomento(now = new Date(), piattiPranzo: readonly string[
     kicker: "Stasera",
     titolo: "Aperitivo e cena",
     testo: "Burger, carne e pizza. Cocktail al bancone.",
-    href: "#menu",
+    href: "/menu",
     cta: "Cosa si mangia",
   };
+}
+
+export type CartaDelGiorno = {
+  id: "pranzo" | "evento" | "natale" | "aperitivo-domenica";
+  kicker: string;
+  titolo: string;
+  testo: string;
+  href: string;
+  natale?: boolean;
+};
+
+const PREZZO_PRANZO = "Primo + secondo con contorno da 14€";
+
+/**
+ * Le tre card della home: il pranzo (lun–ven), il prossimo evento o format, il Natale a dicembre.
+ * Stessi dati di Prossimamente, del pranzo e delle cene di Natale.
+ */
+export function carteDelGiorno(now = new Date(), piattiPranzo: readonly string[] = []): CartaDelGiorno[] {
+  const today = romeToday(now);
+  const weekday = romeWeekday(today);
+  const feriale = weekday >= 1 && weekday <= 5;
+  const piatti = piattiPranzo.filter(Boolean).slice(0, 3).join(", ");
+  const carte: CartaDelGiorno[] = [
+    {
+      id: "pranzo",
+      kicker: feriale ? "Oggi a pranzo" : "A pranzo · lun–ven",
+      titolo: feriale && piatti ? piatti : "Il giro del pranzo in 60 minuti",
+      testo: PREZZO_PRANZO,
+      href: "/pranzo",
+    },
+  ];
+
+  const prossimo = eventiAttivi(now)
+    .filter((evento) => evento.id !== ID_APERITIVO_NATALE)
+    .sort((a, b) => a.next.data.localeCompare(b.next.data))[0];
+  const domenica = aperitivoDomenicaVisibile();
+  if (prossimo) {
+    const nonna = prossimo.id === "martedi-nonna";
+    carte.push({
+      id: "evento",
+      kicker: prossimo.next.data === today ? "Oggi" : prossimo.next.label,
+      titolo: prossimo.titolo,
+      testo: `${prossimo.next.piatto}.${nonna ? ` ${FORMULA_NONNA}` : ""}`,
+      href: nonna ? "/eventi#format-nonna" : "/eventi#prossimamente",
+    });
+  } else if (domenica) {
+    carte.push({
+      id: "aperitivo-domenica",
+      kicker: "Ogni domenica",
+      titolo: `${aperitivoDomenica.titolo}, ${aperitivoDomenica.orario}`,
+      testo: `${aperitivoDomenica.include} ${aperitivoDomenica.prezzo}`,
+      href: "/eventi#format-domenica",
+    });
+  }
+
+  if (nataleAttivo(now)) {
+    const aperitivo = eventiAttivi(now).find((evento) => evento.id === ID_APERITIVO_NATALE);
+    carte.push(
+      aperitivo
+        ? {
+            id: "natale",
+            kicker: aperitivo.tag[0] ?? aperitivo.next.label,
+            titolo: aperitivo.titolo,
+            testo: `${aperitivo.orario} · ${aperitivo.next.prezzo}`,
+            href: `/cene-di-natale#${ID_APERITIVO_NATALE}`,
+            natale: true,
+          }
+        : {
+            id: "natale",
+            kicker: "Dicembre",
+            titolo: "Cene di Natale",
+            testo: "Tre menù per gruppi, da 20€. Almeno 10 persone.",
+            href: "/cene-di-natale",
+            natale: true,
+          },
+    );
+  } else if (prossimo && domenica) {
+    carte.push({
+      id: "aperitivo-domenica",
+      kicker: "Ogni domenica",
+      titolo: `${aperitivoDomenica.titolo}, ${aperitivoDomenica.orario}`,
+      testo: `${aperitivoDomenica.include} ${aperitivoDomenica.prezzo}`,
+      href: "/eventi#format-domenica",
+    });
+  }
+  return carte;
 }

@@ -2,9 +2,16 @@ import { CosaDelGiorno } from "@/components/CosaDelGiorno";
 import { Faro } from "@/components/Faro";
 import { Decorazioni } from "@/components/Decorazioni";
 import { HoursTable } from "@/components/HoursTable";
+import { OrariFeste } from "@/components/OrariFeste";
 import { site } from "@/content/site";
+import { schedaFeste, settimanaOre } from "@/data/chiusure";
+import { whatsappLink } from "@/lib/whatsapp";
 
-export async function Info() {
+export async function Info({ livello = "h2" }: { livello?: "h1" | "h2" }) {
+  const Titolo = livello;
+  const settimana = settimanaOre();
+  const scheda = schedaFeste();
+
   return (
     <section id="info" className="section section-sea" aria-labelledby="info-title">
       <Decorazioni dove="info" />
@@ -12,21 +19,32 @@ export async function Info() {
         <div className="head">
           <div className="head-copy slim">
             <span className="rib cap rv">{site.info.kicker}</span>
-            <h2 id="info-title" className="display rv">
+            <Titolo id="info-title" className="display rv">
               {site.info.title}
-            </h2>
+            </Titolo>
           </div>
           <Faro />
         </div>
         <CosaDelGiorno variant="breve" />
         <div className="info-grid">
-          <HoursTable />
+          <div className="info-orari">
+            <HoursTable iniziale={settimana} />
+            <OrariFeste iniziale={scheda} />
+          </div>
           <div className="rv contacts">
             <div>
               <div className="contact-label">{site.info.phoneLabel}</div>
               <a className="phone-link" href={site.phone.tel}>
                 {site.phone.display}
               </a>
+              <div className="contact-actions">
+                <a className="pill btn-solid" href={site.phone.tel}>
+                  Chiama
+                </a>
+                <a className="pill btn-ghost" href={whatsappLink("Ciao, vorrei prenotare un tavolo.")}>
+                  Scrivi su WhatsApp
+                </a>
+              </div>
             </div>
             <div>
               <div className="contact-label">{site.info.whereLabel}</div>
