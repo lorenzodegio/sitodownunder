@@ -58,6 +58,9 @@ export type VoceFeste = {
   nota: string;
 };
 
+/** Riga della scheda con l'ultimo giorno (Europe/Rome) in cui si vede; null = fino a fine avviso. */
+type VoceDatata = VoceFeste & { al: string | null };
+
 export type RigaSettimana = {
   day: number;
   nome: string;
@@ -78,29 +81,33 @@ export type EccezioneSchema = {
   ranges: readonly MinuteRange[];
 };
 
-const scheda: readonly VoceFeste[] = [
+const scheda: readonly VoceDatata[] = [
   {
     timbro: "CHIUSI",
     tono: "chiusi",
     titolo: "Lunedì 7 e martedì 8 dicembre",
+    al: "2026-12-08",
     nota: "Sant’Ambrogio e l’Immacolata",
   },
   {
     timbro: "CHIUSI",
     tono: "chiusi",
     titolo: "Da giovedì 24 dicembre a venerdì 1 gennaio",
+    al: "2027-01-01",
     nota: "il Nautilus va in rada per le feste",
   },
   {
     timbro: "SOLO SERA",
     tono: "sera",
     titolo: "Da sabato 2 a mercoledì 6 gennaio",
+    al: "2027-01-06",
     nota: "niente pranzo, si salpa la sera",
   },
   {
     timbro: "ORARI DI SEMPRE",
     tono: "sempre",
     titolo: "Da giovedì 7 gennaio",
+    al: null,
     nota: "tutto come prima, pranzo compreso",
   },
 ];
@@ -211,9 +218,14 @@ export function pillolaFeste(iso: string, prossimo: string | null): PillolaFeste
   return null;
 }
 
-/** Scheda «Orari delle feste». Stesse quattro righe finché l’avviso è acceso. */
+/**
+ * Scheda «Orari delle feste», finché l’avviso è acceso.
+ * Una riga sparisce dal giorno dopo il suo ultimo giorno (fuso Europe/Rome).
+ */
 export function schedaFeste(now = new Date()): readonly VoceFeste[] | null {
-  return avvisoAcceso(romeToday(now)) ? scheda : null;
+  const today = romeToday(now);
+  if (!avvisoAcceso(today)) return null;
+  return scheda.filter((voce) => voce.al === null || today <= voce.al).map(({ timbro, tono, titolo, nota }) => ({ timbro, tono, titolo, nota }));
 }
 
 function lunediDi(iso: string): string {
