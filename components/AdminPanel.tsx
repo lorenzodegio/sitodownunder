@@ -94,13 +94,52 @@ export function AdminPanel({
     }
   }
 
+  async function onPranzo(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = form.elements.namedItem("pranzo") as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) {
+      report("Scegli il file JSON del menù.", true);
+      return;
+    }
+    if (!file.name.toLowerCase().endsWith(".json")) {
+      report("Il menù della settimana dev’essere un file JSON.", true);
+      return;
+    }
+    setPending(true);
+    try {
+      let payload: unknown;
+      try {
+        payload = JSON.parse(await file.text());
+      } catch {
+        throw new Error("Il file non è un JSON valido.");
+      }
+      const response = await fetch("/api/pranzo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(await readError(response, "Salvataggio non riuscito"));
+      report("Menù pranzo della settimana salvato.");
+      form.reset();
+      router.refresh();
+    } catch (error) {
+      report(visibleError(error, "Salvataggio non riuscito"), true);
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <div className="admin-wrap">
       <h1>Archivio</h1>
       <p className={connected ? "admin-status" : "admin-status is-missing"} role="status">
         {connected ? `Archivio: ${environmentLabel} collegato` : "Archivio: token mancante"}
       </p>
-      <p>Il menù in PDF e le foto per categoria. Gli slot della home si caricano in <Link href="/admin/foto">Foto</Link>. La pagina pubblica si aggiorna al salvataggio.</p>
+      <p>
+        Il menù pranzo della settimana, il PDF e le foto per categoria. Gli slot della home si caricano in <Link href="/admin/foto">Foto</Link>. La pagina pubblica si aggiorna al salvataggio.
+      </p>
       {message ? (
         <p className={failed ? "admin-message is-error" : "admin-message"} role="status">
           {message}
@@ -225,6 +264,22 @@ export function AdminPanel({
           </label>
           <button className="pill btn-solid" type="submit" disabled={pending}>
             {pending ? "Caricamento…" : "Carica la foto"}
+          </button>
+        </form>
+      </section>
+
+      <section className="admin-card" aria-labelledby="admin-pranzo">
+        <h2 id="admin-pranzo">Menù pranzo della settimana</h2>
+        <p>
+          File JSON, dal lunedì al venerdì. I prezzi dei singoli piatti non compaiono in pagina. Verdure grigliate, insalata mista e patatine fritte restano da sole.
+        </p>
+        <form onSubmit={onPranzo}>
+          <label>
+            File JSON
+            <input name="pranzo" type="file" accept="application/json,.json" required />
+          </label>
+          <button className="pill btn-solid" type="submit" disabled={pending}>
+            {pending ? "Salvataggio…" : "Carica il menù della settimana"}
           </button>
         </form>
       </section>

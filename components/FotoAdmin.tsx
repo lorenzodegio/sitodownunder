@@ -235,7 +235,7 @@ export function FotoAdmin({
               const definizione = slotById(slot.id);
               const percorso = percorsoSlot(definizione.sezione, definizione.prefisso, slugPiatto(bozza.piatto));
               const src = bozza.preview || (record ? urlMediaSlot(record.pathname, record.url) : "");
-              const formato = slot.formato === "4:3" ? "landscape" : slot.formato === "1:1" ? "square" : "";
+              const formato = slot.formato === "4:3" ? "landscape" : slot.formato === "3:4" ? "portrait-3-4" : slot.formato === "1:1" ? "square" : "";
               return (
                 <article key={slot.id} className="slot-card">
                   <div

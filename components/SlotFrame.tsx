@@ -7,6 +7,7 @@ function classi(slot: FotoSlot, extra: string): string {
   return [
     "photo-frame",
     slot.formato === "4:3" ? "landscape" : "",
+    slot.formato === "3:4" ? "portrait-3-4" : "",
     slot.formato === "1:1" ? "square" : "",
     slot.toneLight ? "tone-light" : "",
     slot.rotate ? `rot-${slot.rotate}` : "",
@@ -85,7 +86,7 @@ export function SlotEvPhoto({
   if (record) {
     return (
       <div className="ev-photo" data-slot={id}>
-        {badge ? <span className="ev-badge">{badge}</span> : null}
+        {badge ? <span className={badge === "Birra di Natale" ? "ev-badge ev-badge-rosso" : "ev-badge"}>{badge}</span> : null}
         <Image
           src={urlMediaSlot(record.pathname, record.url)}
           alt={record.descrizione || record.piatto}
@@ -94,6 +95,14 @@ export function SlotEvPhoto({
           sizes={sizes}
           className="photo-img photo-intera"
         />
+      </div>
+    );
+  }
+
+  if (slot.vuoto === "inchiostro") {
+    return (
+      <div className="ev-photo ev-photo-inchiostro" data-slot={id}>
+        {badge ? <span className="ev-badge ev-badge-rosso">{badge}</span> : null}
       </div>
     );
   }

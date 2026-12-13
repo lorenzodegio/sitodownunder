@@ -2,7 +2,8 @@ import Image from "next/image";
 import { caveat } from "@/components/duc-font";
 import { Decorazioni } from "@/components/Decorazioni";
 import { aperitivoDomenica, aperitivoDomenicaVisibile, whatsappAperitivoGruppo } from "@/data/format";
-import { eventiFormat, eventiSingoli, whatsappEvento, type EventoVista, type DataVista } from "@/data/eventi";
+import { AperitivoNatale } from "@/components/AperitivoNatale";
+import { aperitivoNatale, eventiFormat, eventiSingoli, ID_APERITIVO_NATALE, whatsappEvento, type EventoVista, type DataVista } from "@/data/eventi";
 import { locale } from "@/data/locale";
 import type { PublicPhoto } from "@/lib/archivio-shared";
 import type { SlotVista } from "@/lib/slot-types";
@@ -18,10 +19,9 @@ function PrenotaGiorno({ evento, giorno }: { evento: EventoVista; giorno: DataVi
 
 export function Prossimamente({ photos, vista }: { photos: readonly PublicPhoto[]; vista: SlotVista }) {
   const format = eventiFormat();
-  const singoli = eventiSingoli();
+  const aperitivo = aperitivoNatale();
+  const singoli = eventiSingoli().filter((evento) => evento.id !== ID_APERITIVO_NATALE);
   const domenica = aperitivoDomenicaVisibile();
-  const nonnaInCalendario = format.some((evento) => evento.id === "martedi-nonna");
-
   return (
     <section id="prossimamente" className={`${caveat.variable} chapter chapter-paper`} aria-labelledby="prossimamente-title">
       <Decorazioni dove="paper" />
@@ -33,6 +33,9 @@ export function Prossimamente({ photos, vista }: { photos: readonly PublicPhoto[
           <p className="chapter-lead">Aperitivi ed eventi. Ogni data è un’offerta, con il suo prezzo.</p>
         </div>
 
+        {aperitivo ? <AperitivoNatale evento={aperitivo} /> : null}
+
+        {format.length ? (
         <div className="format-block">
           <h3 className="format-title">Eventi</h3>
           {format.map((evento) => (
@@ -90,28 +93,8 @@ export function Prossimamente({ photos, vista }: { photos: readonly PublicPhoto[
               </div>
             </article>
           ))}
-
-          {nonnaInCalendario ? null : (
-            <article id="format-nonna" className="evento-sheet">
-              <div className="ev-head">
-                <div className="ev-copy">
-                  <div className="ev-tags">
-                    <span className="ev-tag ev-tag-fill">Solo a cena</span>
-                    <span className="ev-tag">Solo su prenotazione</span>
-                  </div>
-                  <h3 className="ev-title">I martedì della nonna</h3>
-                  <p className="ev-text">Solo a cena, solo su prenotazione. Il prossimo calendario arriva qui.</p>
-                </div>
-                <div className="ev-actions">
-                  <a className="pill btn-ink-ghost" href={`tel:${locale.phoneE164}`}>
-                    Chiama
-                  </a>
-                </div>
-              </div>
-            </article>
-          )}
-
         </div>
+        ) : null}
 
         {domenica ? (
           <div className="format-block">
