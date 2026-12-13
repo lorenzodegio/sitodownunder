@@ -21,6 +21,19 @@ assert.equal(schedaFeste(roma("2026-12-04T12:00:00+01:00"))?.length, 4);
 assert.equal(schedaFeste(roma("2027-01-06T22:00:00+01:00"))?.at(-1)?.timbro, "ORARI DI SEMPRE");
 assert.equal(schedaFeste(roma("2027-01-07T08:00:00+01:00")), null);
 
+// Le righe passate spariscono da sole, a mezzanotte di Roma (non UTC).
+const titoli = (iso: string) => schedaFeste(roma(iso))?.map((voce) => voce.titolo) ?? null;
+assert.equal(titoli("2026-12-08T23:30:00+01:00")?.[0], "Lunedì 7 e martedì 8 dicembre", "l'8 sera il ponte si vede ancora");
+assert.equal(titoli("2026-12-08T23:30:00Z")?.[0], "Da giovedì 24 dicembre a venerdì 1 gennaio", "alle 00:30 del 9 a Roma (23:30 UTC dell'8) il ponte è sparito");
+assert.deepEqual(titoli("2026-12-13T12:00:00+01:00"), [
+  "Da giovedì 24 dicembre a venerdì 1 gennaio",
+  "Da sabato 2 a mercoledì 6 gennaio",
+  "Da giovedì 7 gennaio",
+]);
+assert.equal(titoli("2027-01-01T23:59:00+01:00")?.length, 3, "il 1 gennaio la chiusura si vede ancora");
+assert.deepEqual(titoli("2027-01-01T23:10:00Z"), ["Da sabato 2 a mercoledì 6 gennaio", "Da giovedì 7 gennaio"], "dal 2 gennaio a Roma resta la sera");
+assert.deepEqual(titoli("2027-01-06T22:00:00+01:00"), ["Da sabato 2 a mercoledì 6 gennaio", "Da giovedì 7 gennaio"]);
+
 assert.equal(settimanaOre(roma("2026-12-04T12:00:00+01:00")).datata, false);
 const ponte = settimanaOre(roma("2026-12-07T12:00:00+01:00"));
 assert.equal(ponte.datata, true);
