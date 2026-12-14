@@ -24,7 +24,7 @@ export async function Header() {
         </Link>
         <NavPagine pagine={pagineNav(natale)} />
         <div className="header-tools">
-          <a className="pill btn-solid btn-compact" href={site.phone.tel}>
+          <a className="btn-secondario btn-header" href={site.phone.tel}>
             {site.header.cta}
           </a>
           <MenuMobile

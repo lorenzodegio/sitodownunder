@@ -64,6 +64,7 @@ I valori stanno solo su Vercel e in `.env.local`, che non si apre e non si stamp
 
 - Testi in italiano; tono diretto, ironico, un po' Gen Z, con riferimenti a Jules Verne ("capitolo I, II…").
 - Palette e font del sito invariati (Rokkitt, Instrument Serif, DM Sans, Caveat; inchiostro #1E282B, carta #F6EFDF, tiffany #A6DCCB…). Murales di Verne solo in inchiostro, chiari su fondo scuro. Logo DUC vettoriale vero, mai stemmi inventati.
+- Per qualunque lavoro visivo usa la skill `design-duc` (`.claude/skills/design-duc/SKILL.md`); vince sulle indicazioni generiche di `frontend-design`.
 - Nessun dato inventato (prezzi, orari, piatti, P.IVA, coordinate): se manca, `[da confermare]` e lo scrivi nella PR. Un blocco con [parentesi] si vede in preview e in locale, in produzione no.
 - I prezzi dei singoli piatti del pranzo non si pubblicano (nemmeno nel sorgente), solo il totale del menù.
 - Niente URL `.vercel.app` scritti a mano: tutto passa da `lib/site-url.ts`.

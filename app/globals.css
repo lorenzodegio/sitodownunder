@@ -1,5 +1,34 @@
 /* I colori arrivano da data/theme.ts e, per la stagione, da data/stagioni.ts. */
 
+/* Token della skill design-duc: scala 1,25, spazi da 4 px, tre raggi, livelli. */
+:root {
+  --t-xs: 0.8rem;
+  --t-s: 0.9rem;
+  --t-m: 1rem;
+  --t-l: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+  --t-4xl: clamp(2.441rem, 6vw, 3.815rem);
+  --t-display: clamp(3rem, 11vw, 7rem);
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+  --r-0: 0;
+  --r-s: 6px;
+  --r-pill: 999px;
+  --z-deco: 0;
+  --z-contenuto: 1;
+  --z-header: 50;
+  --z-menu: 100;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -29,7 +58,7 @@ p {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-dm), system-ui, sans-serif;
-  font-size: 17px;
+  font-size: var(--t-m);
   line-height: 1.55;
   overflow-x: hidden;
 }
@@ -238,7 +267,7 @@ p {
   position: relative;
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 21px;
+  font-size: var(--t-l);
   line-height: 1.2;
   padding: 5px 22px;
   border: 2px solid var(--ink);
@@ -294,7 +323,7 @@ p {
 .demo-bar {
   background: var(--demo);
   color: var(--mutedD);
-  font-size: 13px;
+  font-size: var(--t-xs);
   text-align: center;
   padding: 7px 16px;
 }
@@ -307,7 +336,7 @@ p {
   justify-content: center;
   gap: 14px;
   padding: 10px 24px;
-  font-size: 15px;
+  font-size: var(--t-m);
   line-height: 1.35;
 }
 .feste-striscia-testo {
@@ -323,35 +352,35 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   letter-spacing: 1.5px;
-  font-size: 14px;
+  font-size: var(--t-s);
   line-height: 1;
   color: var(--carta);
-  background: #b5372e;
-  border-radius: 5px;
+  background: var(--natale-rosso);
+  border-radius: var(--r-s);
   padding: 4px 12px 3px;
 }
 .feste-timbro.is-sera {
-  background: #2f6b4f;
+  background: var(--salvia);
 }
 .feste-timbro.is-sempre {
-  background: #2b5a87;
+  background: var(--tiffany);
 }
 .feste-striscia .feste-timbro.is-chiusi {
-  box-shadow: 0 0 0 2px var(--carta), 0 0 0 3px #8e2a23;
+  box-shadow: 0 0 0 2px var(--carta), 0 0 0 3px var(--natale-rosso);
 }
 .feste-resto-breve,
 .feste-link-breve {
   display: none;
 }
 .feste-scheda {
-  border: 1.5px dashed rgba(233, 240, 242, 0.55);
-  border-radius: 22px;
+  border: 1.5px dashed rgba(246, 239, 223, 0.55);
+  border-radius: 0;
   padding: 22px 24px 18px;
   scroll-margin-top: 76px;
 }
 .feste-mano {
   font-family: var(--font-caveat), cursive;
-  font-size: 26px;
+  font-size: var(--t-xl);
   line-height: 1;
   color: var(--tiffany);
 }
@@ -359,7 +388,7 @@ p {
   margin: 2px 0 12px;
   font-family: var(--font-rokkitt), serif;
   font-weight: 900;
-  font-size: 32px;
+  font-size: var(--t-2xl);
   letter-spacing: 1px;
   line-height: 1;
   text-transform: uppercase;
@@ -370,14 +399,14 @@ p {
   gap: 12px;
   align-items: center;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(233, 240, 242, 0.2);
-  font-size: 16px;
+  border-bottom: 1px solid rgba(246, 239, 223, 0.2);
+  font-size: var(--t-m);
 }
 .feste-voce:last-of-type {
   border-bottom: 0;
 }
 .feste-nota {
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 400;
   opacity: 0.7;
 }
@@ -385,19 +414,19 @@ p {
   display: inline-block;
   margin-top: 12px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--t-m);
 }
 .hours-nome {
   display: block;
 }
 .hours-nome.is-chiuso {
-  color: #8e2a23;
+  color: var(--natale-rosso);
   font-weight: 700;
 }
 .hours-nota {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 400;
   color: var(--mutedL);
 }
@@ -411,7 +440,7 @@ p {
     justify-content: flex-start;
     gap: 10px;
     padding: 10px 16px;
-    font-size: 14px;
+    font-size: var(--t-s);
     text-align: left;
   }
   .feste-striscia-testo {
@@ -419,7 +448,7 @@ p {
   }
   .feste-striscia .feste-timbro {
     margin-top: 1px;
-    font-size: 12px;
+    font-size: var(--t-xs);
     letter-spacing: 1.2px;
     padding: 3px 8px 2px;
     box-shadow: none;
@@ -433,18 +462,18 @@ p {
     display: inline;
   }
   .feste-scheda {
-    border-radius: 20px;
+    border-radius: 0;
     padding: 20px 18px 18px;
   }
   .feste-mano {
-    font-size: 23px;
+    font-size: var(--t-xl);
   }
   .feste-titolo {
-    font-size: 27px;
+    font-size: var(--t-xl);
   }
   .feste-voce {
     display: block;
-    font-size: 15px;
+    font-size: var(--t-m);
   }
   .feste-voce .feste-timbro {
     margin-bottom: 8px;
@@ -480,7 +509,7 @@ p {
 .logo {
   font-family: var(--font-rokkitt), serif;
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--t-l);
   letter-spacing: 0.16em;
   line-height: 1;
   color: inherit;
@@ -496,7 +525,7 @@ p {
   display: flex;
   gap: 26px;
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--t-m);
 }
 
 .btn-solid,
@@ -504,7 +533,7 @@ p {
 .call-primary,
 .call-secondary {
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 
 .btn-solid {
@@ -518,7 +547,7 @@ p {
 
 .btn-compact {
   padding: 11px 22px;
-  font-size: 15px;
+  font-size: var(--t-m);
   white-space: nowrap;
 }
 
@@ -554,17 +583,17 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--t-s);
   font-weight: 600;
   padding: 7px 16px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 1.5px solid var(--lineD);
 }
 
 .status-dot {
   width: 9px;
   height: 9px;
-  border-radius: 50%;
+  border-radius: var(--r-pill);
   background: var(--status-neutral);
 }
 .status-dot.is-open {
@@ -574,7 +603,7 @@ p {
   background: var(--status-closed);
 }
 .status-dot.is-feste {
-  background: #e0645a;
+  background: var(--terracotta);
 }
 
 .hero-title {
@@ -582,7 +611,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(56px, 10vw, 150px);
+  font-size: var(--t-display);
   line-height: 0.84;
   letter-spacing: -0.01em;
 }
@@ -598,7 +627,7 @@ p {
   font-style: italic;
   font-weight: 400;
   text-transform: none;
-  font-size: 0.62em;
+  font-size: var(--t-s);
   line-height: 1.1;
   color: var(--accent);
 }
@@ -606,7 +635,7 @@ p {
 .hero-lead {
   margin: 26px 0 0;
   max-width: 480px;
-  font-size: clamp(18px, 2vw, 21px);
+  font-size: var(--t-l);
   color: var(--mutedD);
 }
 
@@ -662,7 +691,7 @@ p {
 
 .ring-text {
   font-family: var(--font-dm), sans-serif;
-  font-size: 15px;
+  font-size: var(--t-m);
   font-weight: 600;
   letter-spacing: 0.34em;
   fill: var(--muto-chiaro);
@@ -677,7 +706,7 @@ p {
 
 .stemma-kicker {
   font-family: var(--font-dm), sans-serif;
-  font-size: 11px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.3em;
   fill: var(--fondo);
@@ -687,12 +716,12 @@ p {
 }
 .stemma-duc {
   font-family: var(--font-instrument), serif;
-  font-size: 26px;
+  font-size: var(--t-xl);
   fill: var(--fondo);
 }
 .stemma-word {
   font-family: var(--font-rokkitt), serif;
-  font-size: 64px;
+  font-size: var(--t-4xl);
   font-weight: 500;
   fill: none;
   stroke: var(--fondo);
@@ -707,14 +736,14 @@ p {
 .stemma-cafe {
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 30px;
+  font-size: var(--t-2xl);
   letter-spacing: 0.18em;
   fill: var(--fondo);
 }
 .stemma-since {
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 17px;
+  font-size: var(--t-m);
   fill: var(--fondo);
 }
 
@@ -731,9 +760,9 @@ p {
   position: absolute;
   border: 2px solid var(--ink);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-s);
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 .badge-takeaway {
   left: -2%;
@@ -784,7 +813,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(20px, 2.6vw, 30px);
+  font-size: var(--t-2xl);
   letter-spacing: 0.06em;
   padding-left: 40px;
 }
@@ -809,7 +838,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(38px, 6vw, 84px);
+  font-size: var(--t-display);
   line-height: 0.9;
 }
 .display.w-900 {
@@ -820,7 +849,7 @@ p {
 }
 .display.display-md {
   margin: 18px 0 16px;
-  font-size: clamp(38px, 5.4vw, 72px);
+  font-size: var(--t-4xl);
 }
 .display.display-event {
   margin: 18px 0 18px;
@@ -828,7 +857,7 @@ p {
 
 .sub {
   margin: 18px 0 0;
-  font-size: 19px;
+  font-size: var(--t-l);
 }
 .sub.w-600 {
   max-width: 600px;
@@ -857,7 +886,7 @@ p {
 
 .day {
   border: 2px solid var(--ink);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 30px;
   min-height: 270px;
   display: flex;
@@ -872,7 +901,7 @@ p {
   color: var(--paper);
 }
 .day-time {
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -893,7 +922,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 52px;
+  font-size: var(--t-4xl);
   line-height: 0.9;
 }
 .day.is-wide {
@@ -924,12 +953,12 @@ p {
 }
 
 .photo-frame {
-  border-radius: 24px;
+  border-radius: 0;
   border: 2px dashed var(--ink);
   display: grid;
   place-items: center;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -949,7 +978,7 @@ p {
   color: var(--mutedD);
 }
 .photo-frame.radius-20 {
-  border-radius: 20px;
+  border-radius: 0;
 }
 .photo-frame.has-image {
   border-style: solid;
@@ -982,7 +1011,7 @@ p {
   position: relative;
   background: var(--ink);
   color: var(--paper);
-  border-radius: 32px;
+  border-radius: 0;
   padding: clamp(28px, 5vw, 64px);
 }
 
@@ -993,9 +1022,9 @@ p {
   background: var(--bianco);
   border: 2px solid var(--ink);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-s);
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   transform: rotate(5deg);
 }
 
@@ -1015,14 +1044,14 @@ p {
 .price-card {
   background: var(--paper);
   color: var(--ink);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 30px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .eyebrow {
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1031,14 +1060,14 @@ p {
 .price {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: clamp(56px, 7vw, 88px);
+  font-size: var(--t-display);
   line-height: 0.9;
 }
 .vouchers {
   margin: auto 0 0;
   padding-top: 14px;
   border-top: 1px solid var(--lineL);
-  font-size: 15px;
+  font-size: var(--t-m);
   color: var(--mutedL);
 }
 
@@ -1051,7 +1080,7 @@ p {
 }
 .feature {
   border: 1.5px solid var(--lineD);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 22px 26px;
 }
 .feature p {
@@ -1063,7 +1092,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 28px;
+  font-size: var(--t-xl);
   line-height: 1;
 }
 
@@ -1099,7 +1128,7 @@ p {
 .polpo-caption {
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 19px;
+  font-size: var(--t-l);
   fill: var(--fondo);
 }
 
@@ -1118,7 +1147,7 @@ p {
 .menu-num {
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 20px;
+  font-size: var(--t-l);
   width: 36px;
   color: var(--accent);
 }
@@ -1127,7 +1156,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(28px, 3.6vw, 44px);
+  font-size: var(--t-3xl);
   line-height: 1;
 }
 .menu-text {
@@ -1156,7 +1185,7 @@ p {
 .night {
   background: var(--bianco);
   border: 2px solid var(--ink);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 30px;
 }
 .night.ink {
@@ -1166,11 +1195,11 @@ p {
 .tag {
   display: inline-block;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--t-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 .tag-ink {
   background: var(--ink);
@@ -1185,7 +1214,7 @@ p {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 38px;
+  font-size: var(--t-3xl);
   line-height: 0.92;
 }
 .night-text {
@@ -1205,14 +1234,14 @@ p {
 }
 .footnote {
   margin: 18px 0 0;
-  font-size: 14px;
+  font-size: var(--t-s);
   color: var(--mutedL);
 }
 
 .sheet-garden {
   position: relative;
   border: 2px solid var(--ink);
-  border-radius: 32px;
+  border-radius: 0;
   padding: clamp(24px, 4vw, 56px);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1220,7 +1249,7 @@ p {
   align-items: center;
 }
 .prose-lg {
-  font-size: 19px;
+  font-size: var(--t-l);
 }
 
 .eventi-grid {
@@ -1238,9 +1267,9 @@ p {
 .chip {
   border: 1.5px solid var(--paper);
   padding: 6px 16px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--t-m);
 }
 
 .faro {
@@ -1258,7 +1287,7 @@ p {
 .hours-card {
   background: var(--bianco);
   border: 2px solid var(--ink);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 10px 26px;
 }
 .hours-row {
@@ -1284,7 +1313,7 @@ p {
   gap: 26px;
 }
 .contact-label {
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1293,20 +1322,20 @@ p {
 .phone-link {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: clamp(40px, 5.4vw, 68px);
+  font-size: var(--t-4xl);
   line-height: 1;
 }
 .address-link {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(26px, 3.2vw, 38px);
+  font-size: var(--t-3xl);
   line-height: 1.05;
 }
 .ig-link {
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: clamp(30px, 3.8vw, 46px);
+  font-size: var(--t-4xl);
   line-height: 1.1;
 }
 
@@ -1323,7 +1352,7 @@ p {
   gap: 10px;
 }
 .rib.rib-lg {
-  font-size: clamp(20px, 2.8vw, 30px);
+  font-size: var(--t-2xl);
 }
 .rib.tilt-2 {
   transform: rotate(-2deg);
@@ -1341,7 +1370,7 @@ p {
 .timbro-text {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 19px;
+  font-size: var(--t-l);
   letter-spacing: 0.06em;
   fill: var(--inchiostro);
 }
@@ -1351,11 +1380,11 @@ p {
 }
 .footer-note {
   margin-top: 8px;
-  font-size: 14px;
+  font-size: var(--t-s);
 }
 .footer-legal {
   margin-top: 18px;
-  font-size: 14px;
+  font-size: var(--t-s);
   line-height: 1.55;
 }
 .footer-legal a {
@@ -1383,7 +1412,7 @@ p {
   padding: 10px 8px;
   border: 2px solid;
   box-shadow: 0 10px 24px -10px var(--ombra);
-  font-size: 13px;
+  font-size: var(--t-xs);
   line-height: 1.15;
 }
 .contact-actions {
@@ -1476,7 +1505,7 @@ p {
   position: absolute;
   z-index: 2;
   border: 2px solid var(--paper);
-  border-radius: 50%;
+  border-radius: var(--r-pill);
 }
 .b1 {
   left: 6%;
@@ -1520,7 +1549,7 @@ p {
   top: -34px;
   width: 84px;
   background: var(--paper);
-  border-radius: 50%;
+  border-radius: var(--r-pill);
 }
 
 .prose-mutedL {
@@ -1634,7 +1663,7 @@ html:not([data-season]) .stemma-img.inv {
   font-family: var(--font-instrument), serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: var(--t-4xl);
   line-height: 1.05;
   color: var(--paper);
 }
@@ -1649,7 +1678,7 @@ html:not([data-season]) .stemma-img.inv {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  border-radius: 0;
   background: var(--ink);
   transform: rotate(1.5deg);
   padding: 14%;
@@ -1687,7 +1716,7 @@ html:not([data-season]) .stemma-img.inv {
 .mural-card {
   break-inside: avoid;
   margin: 0 0 16px;
-  border-radius: 20px;
+  border-radius: 0;
   padding: 16px;
 }
 
@@ -1704,20 +1733,20 @@ html:not([data-season]) .stemma-img.inv {
 
 .mural-card-img {
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--r-s);
 }
 
 .mural-card h3 {
   margin: 14px 0 4px;
   font-family: var(--font-rokkitt), serif;
-  font-size: 28px;
+  font-size: var(--t-xl);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .mural-card p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--t-m);
 }
 
 .photo-fallback {
@@ -1744,7 +1773,7 @@ html:not([data-season]) .stemma-img.inv {
   width: 180px;
   height: 220px;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 0;
   flex: 0 0 auto;
 }
 
@@ -1762,11 +1791,11 @@ html:not([data-season]) .stemma-img.inv {
   background: var(--accent);
   color: var(--ink);
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--t-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   transform: rotate(-2deg);
 }
 
@@ -1776,7 +1805,7 @@ html:not([data-season]) .stemma-img.inv {
   width: auto;
   height: 300px;
   border: 2px solid var(--paper);
-  border-radius: 8px;
+  border-radius: var(--r-s);
   background: var(--paper);
 }
 
@@ -1814,9 +1843,9 @@ html:not([data-season]) .stemma-img.inv {
 
 .comuni-chips span {
   border: 1.5px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: 6px 14px;
-  font-size: 14px;
+  font-size: var(--t-s);
   font-weight: 600;
 }
 
@@ -1829,7 +1858,7 @@ html:not([data-season]) .stemma-img.inv {
 .local-page h2 {
   margin: 28px 0 12px;
   font-family: var(--font-rokkitt), serif;
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: var(--t-3xl);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -1837,7 +1866,7 @@ html:not([data-season]) .stemma-img.inv {
 .faq h3,
 .local-faq h3 {
   margin: 18px 0 6px;
-  font-size: 18px;
+  font-size: var(--t-m);
 }
 
 .faq p,
@@ -1861,12 +1890,12 @@ html:not([data-season]) .stemma-img.inv {
 
 .local-h1 {
   margin-bottom: 22px;
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: var(--t-4xl);
 }
 
 .breadcrumb {
   margin-bottom: 14px;
-  font-size: 14px;
+  font-size: var(--t-s);
 }
 
 .breadcrumb a,
@@ -1897,7 +1926,7 @@ html:not([data-season]) .stemma-img.inv {
 .local-photo {
   width: 100%;
   height: auto;
-  border-radius: 16px;
+  border-radius: 0;
 }
 
 .local-links {
@@ -1952,7 +1981,7 @@ address {
 }
 
 .admin-mark {
-  font-size: 13px;
+  font-size: var(--t-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -1965,7 +1994,7 @@ address {
 
 .admin-wrap h1 {
   font-family: var(--font-rokkitt), serif;
-  font-size: 64px;
+  font-size: var(--t-4xl);
   line-height: 0.9;
   text-transform: uppercase;
 }
@@ -1974,7 +2003,7 @@ address {
   margin-top: 28px;
   padding: 20px;
   border: 2px solid var(--ink);
-  border-radius: 20px;
+  border-radius: 0;
   background: var(--bianco);
 }
 
@@ -1994,13 +2023,13 @@ address {
   font: inherit;
   padding: 8px 10px;
   border: 1.5px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--r-s);
   background: var(--paper);
 }
 
 .admin-status {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--r-s);
   background: var(--carta);
 }
 
@@ -2012,7 +2041,7 @@ address {
 .admin-message {
   font-weight: 700;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--r-s);
 }
 
 .admin-list {
@@ -2034,7 +2063,7 @@ address {
   width: 96px;
   height: 96px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--r-s);
   background: var(--paper);
 }
 
@@ -2099,7 +2128,7 @@ address {
   max-width: 1100px;
   margin: 28px auto 8px;
   padding: 18px 22px;
-  border-radius: 22px;
+  border-radius: 0;
   background: var(--butter);
   color: var(--ink);
   box-shadow: 0 14px 0 var(--ombra-morbida);
@@ -2120,7 +2149,7 @@ address {
 }
 
 .nonna-kicker {
-  font-size: 28px;
+  font-size: var(--t-xl);
   line-height: 1;
 }
 
@@ -2135,13 +2164,13 @@ address {
 .nonna-dish {
   margin-top: 4px;
   font-family: var(--font-rokkitt), serif;
-  font-size: clamp(22px, 3vw, 34px);
+  font-size: var(--t-2xl);
   line-height: 1.05;
 }
 
 .nonna-price {
   font-family: var(--hand);
-  font-size: 32px;
+  font-size: var(--t-2xl);
   color: var(--coccio);
 }
 
@@ -2172,7 +2201,7 @@ address {
 .nonna-sheet {
   padding: 28px 22px 32px;
   border: 2px solid var(--sage);
-  border-radius: 28px;
+  border-radius: 0;
   background: linear-gradient(180deg, var(--crema) 0%, var(--butter) 100%);
   box-shadow: inset 14px 0 0 var(--sage);
 }
@@ -2184,7 +2213,7 @@ address {
 }
 
 .nonna-title {
-  font-size: clamp(42px, 6vw, 68px);
+  font-size: var(--t-4xl);
   font-weight: 700;
   line-height: 0.9;
 }
@@ -2202,7 +2231,7 @@ address {
   display: grid;
   gap: 12px;
   padding: 14px;
-  border-radius: 18px;
+  border-radius: 0;
   background: var(--velo-forte);
 }
 
@@ -2220,12 +2249,12 @@ address {
   place-items: center;
   min-height: 160px;
   border: 1.5px dashed var(--sage);
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--avorio);
   color: var(--ardesia);
   font-family: var(--hand);
-  font-size: 28px;
+  font-size: var(--t-xl);
   text-align: center;
 }
 
@@ -2234,7 +2263,7 @@ address {
 }
 
 .nonna-date {
-  font-size: 26px;
+  font-size: var(--t-xl);
   line-height: 1;
 }
 
@@ -2243,9 +2272,9 @@ address {
   margin: 4px 0;
   padding: 2px 8px;
   border: 2px solid var(--coccio);
-  border-radius: 8px;
+  border-radius: var(--r-s);
   color: var(--coccio);
-  font-size: 22px;
+  font-size: var(--t-l);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transform: rotate(-6deg);
@@ -2253,7 +2282,7 @@ address {
 
 .nonna-day h3 {
   font-family: var(--font-rokkitt), serif;
-  font-size: 26px;
+  font-size: var(--t-xl);
   line-height: 1.05;
 }
 
@@ -2278,7 +2307,7 @@ address {
   grid-column: 1 / -1;
   margin-top: 8px;
   padding: 22px;
-  border-radius: 20px;
+  border-radius: 0;
   background: var(--paper);
   color: var(--ink);
 }
@@ -2290,13 +2319,13 @@ address {
 }
 
 .pranzo-week-title {
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: var(--t-3xl);
   margin-bottom: 12px;
 }
 
 .pranzo-course {
   margin-top: 14px;
-  font-size: 24px;
+  font-size: var(--t-xl);
 }
 
 .pranzo-dishes {
@@ -2326,7 +2355,7 @@ address {
   margin: 0;
   padding: 12px;
   border: 1.5px dashed var(--ink);
-  border-radius: 14px;
+  border-radius: 0;
 }
 
 .admin-course legend {
@@ -2342,7 +2371,7 @@ address {
 .admin-card textarea {
   padding: 8px 10px;
   border: 1.5px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--r-s);
   background: var(--paper);
 }
 
@@ -2438,13 +2467,13 @@ address {
 }
 .chapter-lead {
   max-width: 620px;
-  font-size: 18px;
+  font-size: var(--t-m);
   line-height: 1.55;
 }
 .kicker {
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 22px;
+  font-size: var(--t-l);
   color: var(--inchiostro-mano);
 }
 .kicker-dark {
@@ -2483,12 +2512,12 @@ address {
 .nonna-hand-title {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 38px;
+  font-size: var(--t-3xl);
   line-height: 1;
   color: var(--burro);
 }
 .nonna-hand-dish {
-  font-size: 17px;
+  font-size: var(--t-m);
   line-height: 1.45;
   color: var(--carta-morbida);
 }
@@ -2498,12 +2527,12 @@ address {
 .nonna-hand-dish span {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--t-xl);
   color: var(--accento);
 }
 .nonna-hand-cta {
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--t-m);
   color: var(--burro);
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -2525,7 +2554,7 @@ address {
 .evento-sheet {
   background: var(--biglietto);
   border: 1.5px solid var(--inchiostro);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 40px;
   display: flex;
   flex-direction: column;
@@ -2550,13 +2579,13 @@ address {
   min-width: 0;
 }
 .ev-tag {
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border: 1.5px solid var(--inchiostro);
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 .ev-tag-fill {
   background: var(--burro);
@@ -2566,14 +2595,14 @@ address {
   margin: 0;
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: clamp(42px, 6vw, 64px);
+  font-size: var(--t-4xl);
   line-height: 1;
   text-transform: none;
 }
 .ev-text {
   margin: 0;
   max-width: 640px;
-  font-size: 17px;
+  font-size: var(--t-m);
   line-height: 1.55;
 }
 .btn-ink,
@@ -2581,7 +2610,7 @@ address {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   text-align: center;
 }
 .btn-ink {
@@ -2608,7 +2637,7 @@ address {
   display: flex;
   flex-direction: column;
   background: var(--carta);
-  border-radius: 18px;
+  border-radius: 0;
   overflow: hidden;
   border: 1.5px solid var(--linea);
 }
@@ -2641,21 +2670,21 @@ address {
 }
 .ev-photo-empty > span {
   font-family: var(--font-caveat), cursive;
-  font-size: 26px;
+  font-size: var(--t-xl);
   color: var(--linea-forte);
 }
 .ev-badge {
   position: absolute;
   top: 12px;
   left: 12px;
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   background: var(--inchiostro-mano);
   color: var(--biglietto);
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 .ev-body {
   flex: none;
@@ -2669,7 +2698,7 @@ address {
 }
 .ev-date {
   font-family: var(--font-caveat), cursive;
-  font-size: 26px;
+  font-size: var(--t-xl);
   font-weight: 700;
   color: var(--inchiostro-mano);
   line-height: 1;
@@ -2677,7 +2706,7 @@ address {
 .ev-dish {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--t-l);
   line-height: 1.2;
 }
 .ev-price {
@@ -2692,12 +2721,12 @@ address {
 .ev-price span:first-child {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 34px;
+  font-size: var(--t-2xl);
   color: var(--inchiostro-mano);
   line-height: 1;
 }
 .ev-price span:last-child {
-  font-size: 14px;
+  font-size: var(--t-s);
   color: var(--testo-muto);
 }
 .ev-book {
@@ -2711,10 +2740,10 @@ address {
   align-items: center;
   box-sizing: border-box;
   min-height: 44px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: 10px 14px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-s);
   line-height: 1.2;
   text-align: center;
 }
@@ -2733,11 +2762,11 @@ address {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--carta);
   color: var(--inchiostro);
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--t-m);
   padding: 14px 22px;
 }
 .pdf-btn:hover {
@@ -2746,12 +2775,12 @@ address {
 .split-btn {
   display: inline-flex;
   border: 2px solid var(--carta);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   overflow: hidden;
 }
 .split-btn a {
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--t-m);
   padding: 14px 22px;
 }
 .split-btn a + a {
@@ -2768,7 +2797,7 @@ address {
 .pranzo-card {
   background: var(--bianco);
   color: var(--inchiostro);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -2776,7 +2805,7 @@ address {
 }
 .pranzo-kicker {
   font-family: var(--font-caveat), cursive;
-  font-size: 30px;
+  font-size: var(--t-2xl);
   font-weight: 700;
   color: var(--inchiostro-mano);
   line-height: 1;
@@ -2786,12 +2815,12 @@ address {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
   font-weight: 900;
-  font-size: 32px;
+  font-size: var(--t-2xl);
   text-transform: uppercase;
   line-height: 1;
 }
 .pranzo-periodo {
-  font-size: 15px;
+  font-size: var(--t-m);
   font-weight: 500;
 }
 .day-tabs {
@@ -2802,10 +2831,10 @@ address {
 .day-tabs button {
   font-family: var(--font-dm), sans-serif;
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-s);
   padding: 9px 13px;
   min-height: 40px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 1.5px solid var(--inchiostro);
   background: transparent;
   color: var(--inchiostro);
@@ -2834,20 +2863,20 @@ address {
   display: contents;
 }
 .day-tipo {
-  font-size: 11px;
+  font-size: var(--t-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 .day-nome {
-  font-size: 15px;
+  font-size: var(--t-m);
   line-height: 1.35;
 }
 .contorni-title {
   margin: 16px 0 4px;
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--t-m);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -2860,7 +2889,7 @@ address {
 .day-prezzo {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--t-l);
   color: var(--inchiostro-mano);
   white-space: nowrap;
 }
@@ -2887,7 +2916,7 @@ address {
     min-width: 0;
   }
   .day-nome {
-    font-size: 16px;
+    font-size: var(--t-m);
   }
 }
 .pranzo-rule {
@@ -2902,19 +2931,19 @@ address {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: 15px;
+  font-size: var(--t-m);
   font-weight: 700;
 }
 .pranzo-rule > span span:last-child {
   flex: none;
   font-family: var(--font-rokkitt), serif;
   font-weight: 900;
-  font-size: 28px;
+  font-size: var(--t-xl);
   white-space: nowrap;
 }
 .pranzo-rule p,
 .pranzo-pending {
-  font-size: 14px;
+  font-size: var(--t-s);
   line-height: 1.45;
 }
 .pranzo-page {
@@ -2946,7 +2975,7 @@ address {
   flex-direction: column;
   background: var(--biglietto);
   border: 1.5px solid var(--inchiostro);
-  border-radius: 18px;
+  border-radius: 0;
   overflow: hidden;
 }
 .gal .ph {
@@ -2975,12 +3004,12 @@ address {
 .gal figcaption span:first-child {
   font-family: var(--font-rokkitt), serif;
   font-weight: 900;
-  font-size: 22px;
+  font-size: var(--t-l);
   text-transform: uppercase;
   line-height: 1.1;
 }
 .gal figcaption span:last-child {
-  font-size: 15px;
+  font-size: var(--t-m);
   color: var(--testo-muto);
 }
 
@@ -2993,7 +3022,7 @@ address {
 .feste-lead {
   margin: 18px 0 0;
   max-width: 520px;
-  font-size: 18px;
+  font-size: var(--t-m);
   line-height: 1.55;
   color: var(--carta-velata);
 }
@@ -3012,7 +3041,7 @@ address {
 }
 .display.faq-title {
   margin-bottom: 24px;
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: var(--t-4xl);
 }
 .faq-grid {
   display: grid;
@@ -3026,7 +3055,7 @@ address {
   box-sizing: border-box;
   background: var(--biglietto);
   border: 1.5px solid var(--inchiostro);
-  border-radius: 18px;
+  border-radius: 0;
   padding: 24px 26px;
   display: flex;
   gap: 16px;
@@ -3035,7 +3064,7 @@ address {
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--r-pill);
   background: var(--inchiostro);
   color: var(--carta);
   display: flex;
@@ -3043,19 +3072,19 @@ address {
   justify-content: center;
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 22px;
+  font-size: var(--t-l);
 }
 .faq-card h3 {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--t-l);
   line-height: 1.2;
   text-transform: none;
 }
 .faq-card p {
   margin: 8px 0 0;
-  font-size: 16px;
+  font-size: var(--t-m);
   line-height: 1.55;
   color: var(--testo-faq);
 }
@@ -3119,7 +3148,7 @@ address {
 .cosa-breve {
   margin: 0 0 22px;
   max-width: 640px;
-  font-size: 17px;
+  font-size: var(--t-m);
   line-height: 1.45;
 }
 .cosa-breve a {
@@ -3129,7 +3158,7 @@ address {
 .cosa-kicker {
   display: block;
   margin-bottom: 4px;
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3142,7 +3171,7 @@ address {
 .format-title {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: var(--t-3xl);
   text-transform: uppercase;
 }
 .menu-novita {
@@ -3155,7 +3184,7 @@ address {
 }
 .novita-card {
   padding: 18px;
-  border-radius: 20px;
+  border-radius: 0;
   background: var(--paper);
   color: var(--ink);
 }
@@ -3164,7 +3193,7 @@ address {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: 32px;
+  font-size: var(--t-2xl);
   line-height: 0.95;
 }
 .novita-card p {
@@ -3172,7 +3201,7 @@ address {
 }
 .novita-prezzo {
   font-family: var(--font-caveat), cursive;
-  font-size: 28px;
+  font-size: var(--t-xl);
 }
 .menu-row.is-spinta {
   display: grid;
@@ -3185,7 +3214,7 @@ address {
   background: var(--biglietto);
   color: var(--inchiostro);
   border: 0;
-  border-radius: 22px;
+  border-radius: 0;
 }
 .menu-row.is-spinta .menu-num {
   grid-column: 1;
@@ -3194,7 +3223,7 @@ address {
   font-family: var(--font-rokkitt), serif;
   font-style: normal;
   font-weight: 800;
-  font-size: clamp(46px, 6vw, 76px);
+  font-size: var(--t-display);
   line-height: 0.8;
   color: var(--inchiostro-mano);
 }
@@ -3202,7 +3231,7 @@ address {
   grid-column: 2;
   grid-row: 1;
   flex: none;
-  font-size: clamp(34px, 4.4vw, 58px);
+  font-size: var(--t-4xl);
   color: var(--inchiostro);
 }
 .menu-row.is-spinta .menu-text {
@@ -3222,7 +3251,7 @@ address {
 .offerta-prezzo {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 42px;
+  font-size: var(--t-3xl);
   line-height: 1;
   color: var(--inchiostro-mano);
 }
@@ -3238,20 +3267,20 @@ address {
   border-top: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
 }
 .ape-etichetta {
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
 .day.ink .ape-etichetta {
-  color: #a6dccb;
+  color: var(--tiffany);
 }
 .day.ink .ape-offerta {
   margin-top: 4px;
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: 22px;
+  font-size: var(--t-l);
   line-height: 1.05;
   color: var(--paper);
 }
@@ -3261,7 +3290,7 @@ address {
 }
 .ape-gruppi {
   margin-top: 8px;
-  font-size: 16px;
+  font-size: var(--t-m);
   line-height: 1.4;
 }
 .ape-gruppi a,
@@ -3271,17 +3300,17 @@ address {
   text-underline-offset: 2px;
 }
 .day.ink .ape-gruppi a {
-  color: #a6dccb;
+  color: var(--tiffany);
 }
 .ev-gruppi {
   margin-top: 12px;
-  font-size: 17px;
+  font-size: var(--t-m);
   line-height: 1.45;
 }
 .piatto-unico {
   display: inline-block;
   margin-left: 8px;
-  font-size: 11px;
+  font-size: var(--t-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: lowercase;
@@ -3305,7 +3334,7 @@ address {
 }
 .photo-caption {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -3319,8 +3348,8 @@ address {
 .day-photos .photo-frame {
   height: auto;
   aspect-ratio: 3 / 4;
-  border-radius: 14px;
-  font-size: 10px;
+  border-radius: 0;
+  font-size: var(--t-xs);
 }
 .day.is-wide .day-photos > .photo-frame {
   width: 148px;
@@ -3335,14 +3364,14 @@ address {
 .menu-sotto {
   flex: 1 1 100%;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--t-s);
   letter-spacing: 0.02em;
 }
 .novita-shot {
   position: relative;
 }
 .novita-shot .photo-frame {
-  border: 3px solid #a6dccb;
+  border: 3px solid var(--tiffany);
   border-style: solid;
 }
 .novita-bollino {
@@ -3352,20 +3381,20 @@ address {
   left: 50%;
   transform: translateX(-50%);
   max-width: calc(100% - 12px);
-  background: #a6dccb;
+  background: var(--tiffany);
   color: var(--inchiostro);
-  font-size: 10px;
+  font-size: var(--t-xs);
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   text-align: center;
   line-height: 1.15;
   padding: 4px 7px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 .ape-foto .photo-frame {
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: 0;
   border-color: color-mix(in srgb, var(--paper) 55%, transparent);
   color: var(--paper);
 }
@@ -3377,7 +3406,7 @@ address {
 }
 .ev-foto .photo-frame {
   aspect-ratio: 1;
-  border-radius: 16px;
+  border-radius: 0;
 }
 .pranzo-foto {
   display: flex;
@@ -3393,8 +3422,8 @@ address {
 .pranzo-foto .photo-frame {
   height: 98px;
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
-  font-size: 10px;
+  border-radius: 0;
+  font-size: var(--t-xs);
 }
 .pranzo-foto > .photo-shot .photo-frame {
   width: 100%;
@@ -3421,8 +3450,8 @@ address {
 .menu-foto .photo-frame {
   height: 90px;
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
-  font-size: 10px;
+  border-radius: 0;
+  font-size: var(--t-xs);
 }
 .menu-foto > .photo-shot .photo-frame,
 .menu-foto > .novita-shot .photo-frame {
@@ -3450,7 +3479,7 @@ address {
   width: 112px;
   height: 112px;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 0;
 }
 .mese-call {
   display: grid;
@@ -3466,12 +3495,12 @@ address {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--t-l);
   line-height: 1.05;
 }
 .mese-desc {
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: var(--t-m);
 }
 .admin-card fieldset {
   border: 0;
@@ -3483,7 +3512,7 @@ address {
 .admin-card legend {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--t-l);
   text-transform: uppercase;
 }
 @media (max-width: 760px) {
@@ -3526,16 +3555,16 @@ address {
   place-items: stretch;
   text-align: left;
 }
-.photo-frame.is-slot.tone-light { background: rgba(244, 240, 230, 0.04); }
+.photo-frame.is-slot.tone-light { background: rgba(246, 239, 223, 0.04); }
 .slot-num {
   justify-self: start;
   align-self: start;
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--ink);
   color: var(--paper);
 }
@@ -3543,7 +3572,7 @@ address {
 .slot-hint {
   align-self: end;
   font-family: var(--font-caveat), cursive;
-  font-size: 24px;
+  font-size: var(--t-xl);
   line-height: 1.05;
   letter-spacing: 0;
   text-transform: none;
@@ -3553,13 +3582,13 @@ address {
 .tone-light .slot-hint { color: var(--mutedD); }
 .ev-photo-empty { flex-direction: column; gap: 6px; padding: 16px; text-align: center; }
 .ev-photo-empty > small {
-  font-size: 11px;
+  font-size: var(--t-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--linea-forte);
 }
-.ev-meta { font-size: 14px; color: var(--testo-muto); }
+.ev-meta { font-size: var(--t-s); color: var(--testo-muto); }
 .novita-frame { position: relative; max-width: 460px; width: 100%; margin: 0 auto; }
 .novita-frame .photo-frame { aspect-ratio: 4 / 5; }
 .novita-frame .photo-frame.is-slot { padding: 72px 22px 132px; }
@@ -3574,7 +3603,7 @@ address {
   background: var(--biglietto);
   color: var(--inchiostro);
   border: 2px solid var(--ink);
-  border-radius: 18px;
+  border-radius: 0;
   padding: 14px 18px;
   transform: rotate(-1deg);
 }
@@ -3583,10 +3612,10 @@ address {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 26px;
+  font-size: var(--t-xl);
   line-height: 1;
 }
-.novita-cap span { font-size: 15px; color: var(--testo-muto); }
+.novita-cap span { font-size: var(--t-m); color: var(--testo-muto); }
 .ev-grid.novita-tagli {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
@@ -3626,17 +3655,17 @@ address {
   overflow: visible;
   padding: 12px 12px 0;
 }
-.novita-tagli .ev-dish { font-size: 18px; }
+.novita-tagli .ev-dish { font-size: var(--t-m); }
 .novita-tagli .ev-meta {
   display: block;
   overflow: visible;
   white-space: normal;
 }
 .novita-tagli .ev-book { padding: 8px 12px 12px; }
-.novita-tagli .ev-book a { min-height: 36px; font-size: 14px; }
+.novita-tagli .ev-book a { min-height: 36px; font-size: var(--t-s); }
 .proposta-foto {
   position: relative;
-  border-radius: 16px 16px 0 0;
+  border-radius: 0;
   overflow: hidden;
 }
 .proposta-neve,
@@ -3677,16 +3706,16 @@ address {
 .proposta-etichetta {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 20px;
+  font-size: var(--t-l);
   line-height: 1;
-  color: #2f6b4f;
+  color: var(--salvia);
 }
 .ev-photo-inchiostro {
-  background: #1e282b;
+  background: var(--inchiostro);
 }
 .ev-badge-rosso {
-  background: #b5372e;
-  color: #fffcf4;
+  background: var(--natale-rosso);
+  color: var(--biglietto);
   text-transform: none;
   letter-spacing: 0.02em;
 }
@@ -3727,17 +3756,17 @@ address {
   border-top: 2px dashed var(--lineD);
 }
 .tappa { display: flex; flex-direction: column; gap: 14px; position: relative; }
-.tappa .rib { align-self: flex-start; font-size: 18px; padding: 3px 16px; }
+.tappa .rib { align-self: flex-start; font-size: var(--t-m); padding: 3px 16px; }
 .tappa:nth-child(even) .rib { transform: rotate(1.5deg); }
 .tappa h3 {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 24px;
+  font-size: var(--t-xl);
   line-height: 1;
 }
-.tappa p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--mutedD); }
+.tappa p { margin: 0; font-size: var(--t-m); line-height: 1.45; color: var(--mutedD); }
 .menu-row.is-spinta.has-photo {
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 380px);
   grid-template-rows: auto auto 1fr;
@@ -3757,9 +3786,9 @@ address {
   margin-top: 14px;
 }
 .menu-row.is-spinta.has-photo .spinta-main { grid-area: 1 / 3 / span 3; }
-.spinta-thumbs .photo-frame { aspect-ratio: 3 / 4; border-radius: 18px; }
+.spinta-thumbs .photo-frame { aspect-ratio: 3 / 4; border-radius: 0; }
 .spinta-thumbs .photo-frame.is-slot { padding: 10px; }
-.spinta-thumbs .slot-hint { font-size: 19px; }
+.spinta-thumbs .slot-hint { font-size: var(--t-l); }
 .spinta-main .photo-frame { aspect-ratio: 3 / 4; }
 .spinta-link {
   font-weight: 700;
@@ -3772,12 +3801,12 @@ address {
 .slot-admin { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .slot-drop {
   border: 2px dashed var(--ink);
-  border-radius: 18px;
+  border-radius: 0;
   padding: 18px;
   background: var(--carta);
 }
 .slot-card .photo-frame { width: 100%; cursor: crosshair; }
-.slot-file { font-size: 13px; word-break: break-all; }
+.slot-file { font-size: var(--t-xs); word-break: break-all; }
 .slot-warn { color: var(--inchiostro-mano); font-weight: 700; }
 .admin-wrap.con-vivo { max-width: none; margin: 0; padding: 32px 24px 80px; }
 .foto-vivo {
@@ -3792,16 +3821,16 @@ address {
   background: var(--carta);
   color: var(--ink);
   border: 2px solid var(--ink);
-  border-radius: 18px;
+  border-radius: 0;
 }
 .foto-vivo h2 {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
-  font-size: 28px;
+  font-size: var(--t-xl);
   line-height: 0.9;
   text-transform: uppercase;
 }
-.foto-vivo p { margin: 0; font-size: 14px; }
+.foto-vivo p { margin: 0; font-size: var(--t-s); }
 .foto-vivo .admin-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .foto-vivo .anteprima-iframe { height: calc(100vh - 230px); min-height: 420px; }
 .admin-wrap.con-vivo { padding-right: calc(min(460px, 36vw) + 40px); }
@@ -3810,7 +3839,7 @@ address {
   .foto-vivo { position: static; width: auto; margin: 0 0 28px; }
   .foto-vivo .anteprima-iframe { height: 70vh; }
 }
-.anteprima-iframe { width: 100%; height: 80vh; border: 2px solid var(--ink); border-radius: 16px; background: var(--fondo); }
+.anteprima-iframe { width: 100%; height: 80vh; border: 2px solid var(--ink); border-radius: 0; background: var(--fondo); }
 .anteprima-iframe.mobile { width: min(390px, 100%); }
 @media (max-width: 640px) {
   .ev-grid.novita-tagli { grid-template-columns: minmax(0, 1fr); }
@@ -3835,11 +3864,11 @@ address {
   min-height: 44px;
   margin-top: 22px;
   padding: 0 16px;
-  border-radius: 999px;
-  background: #b5372e;
-  color: #fffcf4;
+  border-radius: var(--r-pill);
+  background: var(--natale-rosso);
+  color: var(--biglietto);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-s);
   text-decoration: none;
 }
 .natale-banner svg {
@@ -3848,14 +3877,14 @@ address {
   flex: none;
 }
 .natale-banner:hover {
-  color: #fffcf4;
+  color: var(--biglietto);
   opacity: 1;
 }
 .natale {
   position: relative;
   overflow: hidden;
-  background: #1a2326;
-  color: #f6efdf;
+  background: var(--inchiostro);
+  color: var(--carta);
   border-top: 1px solid rgba(246, 239, 223, 0.1);
   border-bottom: 1px solid rgba(246, 239, 223, 0.1);
 }
@@ -3871,7 +3900,7 @@ address {
 .hero:has(+ .natale),
 [data-season] .hero:has(+ .natale),
 [data-season]:has(.hero + .natale) .site-header {
-  background: #1a2326;
+  background: var(--inchiostro);
 }
 .hero:has(+ .natale) {
   padding-bottom: 40px;
@@ -3894,7 +3923,7 @@ address {
   animation-name: natale-lampo;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  filter: drop-shadow(0 0 4px rgba(255, 214, 120, 0.9));
+  filter: drop-shadow(0 0 4px rgba(243, 223, 162, 0.9));
 }
 @keyframes natale-lampo {
   0%, 40% { opacity: 1; }
@@ -3931,9 +3960,9 @@ address {
   margin: 0;
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 30px;
+  font-size: var(--t-2xl);
   line-height: 1;
-  color: #f3dfa2;
+  color: var(--burro);
   transform: rotate(-3deg);
   transform-origin: left;
 }
@@ -3949,20 +3978,20 @@ address {
   font-family: var(--font-instrument), serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(30px, 4vw, 44px);
-  color: #f3dfa2;
+  font-size: var(--t-3xl);
+  color: var(--burro);
 }
 .natale-hard {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(48px, 7vw, 84px);
-  color: #f6efdf;
+  font-size: var(--t-display);
+  color: var(--carta);
 }
 .natale-lead {
   margin: 14px 0 0;
   max-width: 560px;
-  font-size: 18px;
+  font-size: var(--t-m);
   line-height: 1.45;
 }
 .natale-condizioni {
@@ -3971,10 +4000,10 @@ address {
   align-items: center;
   padding: 10px 16px;
   border: 1px dashed rgba(246, 239, 223, 0.4);
-  border-radius: 10px;
+  border-radius: var(--r-s);
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 18px;
+  font-size: var(--t-m);
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -3990,8 +4019,8 @@ address {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #fffcf4;
-  color: #1e282b;
+  background: var(--biglietto);
+  color: var(--inchiostro);
   padding: 30px 64px 26px 26px;
   box-shadow: 5px 8px 0 rgba(0, 0, 0, 0.28);
 }
@@ -4004,9 +4033,9 @@ address {
   top: 0;
   bottom: 0;
   width: 20px;
-  background: #b5372e;
-  border-left: 2px solid #8e2a23;
-  border-right: 2px solid #8e2a23;
+  background: var(--natale-rosso);
+  border-left: 2px solid var(--natale-rosso);
+  border-right: 2px solid var(--natale-rosso);
 }
 .natale-fiocco {
   position: absolute;
@@ -4019,16 +4048,16 @@ address {
   margin: 0;
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-s);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8e2a23;
+  color: var(--natale-rosso);
 }
 .natale-card h3 {
   margin: 4px 0 0;
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: 32px;
+  font-size: var(--t-2xl);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -4036,15 +4065,15 @@ address {
   margin: 6px 0 0;
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 22px;
+  font-size: var(--t-l);
   line-height: 1.15;
-  color: #4a5558;
+  color: rgba(30, 40, 43, 0.85);
 }
 .natale-card ul {
   list-style: none;
   margin: 16px 0 0;
   padding: 0;
-  font-size: 16px;
+  font-size: var(--t-m);
   line-height: 1.4;
 }
 .natale-card li {
@@ -4058,8 +4087,8 @@ address {
   flex: none;
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  color: #b5372e;
-  font-size: 24px;
+  color: var(--natale-rosso);
+  font-size: var(--t-xl);
   line-height: 0.7;
 }
 .natale-piede {
@@ -4080,32 +4109,32 @@ address {
 .natale-prezzo span {
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: 52px;
+  font-size: var(--t-4xl);
   line-height: 0.85;
-  color: #b5372e;
+  color: var(--natale-rosso);
 }
 .natale-prezzo small {
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 20px;
+  font-size: var(--t-l);
   line-height: 0.95;
-  color: #8e2a23;
+  color: var(--natale-rosso);
 }
 .natale-book,
 .natale-info {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-weight: 700;
   text-decoration: none;
 }
 .natale-book {
   min-height: 44px;
   padding: 0 18px;
-  background: #b5372e;
-  color: #fffcf4;
-  font-size: 15px;
+  background: var(--natale-rosso);
+  color: var(--biglietto);
+  font-size: var(--t-m);
 }
 .natale-book svg {
   width: 18px;
@@ -4114,7 +4143,7 @@ address {
 }
 .natale-book:hover,
 .natale-info:hover {
-  color: #fffcf4;
+  color: var(--biglietto);
   opacity: 1;
 }
 .natale-azioni {
@@ -4127,37 +4156,37 @@ address {
 .natale-info {
   min-height: 48px;
   padding: 0 22px;
-  border: 2px solid #f6efdf;
-  color: #f6efdf;
+  border: 2px solid var(--carta);
+  color: var(--carta);
 }
 .natale-dettagli {
-  color: #f6efdf;
+  color: var(--carta);
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--t-m);
   text-decoration: none;
 }
 .natale-dettagli:hover {
-  color: #fffcf4;
+  color: var(--biglietto);
   opacity: 1;
 }
 .natale a:focus-visible,
 .natale-banner:focus-visible {
-  outline: 2px solid #f6efdf;
+  outline: 2px solid var(--carta);
   outline-offset: 3px;
 }
 @media (max-width: 800px) {
   .natale-wrap { padding: 72px 16px 56px; }
-  .natale-hard { font-size: clamp(42px, 12vw, 64px); }
+  .natale-hard { font-size: var(--t-4xl); }
   .natale-mongolfiera { width: 220px; height: 220px; }
 }
 
 .natale-aperitivo {
   margin: 28px 0 0;
-  font-size: 18px;
+  font-size: var(--t-m);
   font-weight: 700;
 }
 .natale-aperitivo a {
-  color: #fffcf4;
+  color: var(--biglietto);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -4172,8 +4201,8 @@ address {
   max-width: none;
   margin-top: 36px;
   padding: 22px 84px 22px 22px;
-  background: #fffcf4;
-  color: #1e282b;
+  background: var(--biglietto);
+  color: var(--inchiostro);
   box-shadow: 5px 8px 0 rgba(0, 0, 0, 0.28);
 }
 .aperitivo-testo {
@@ -4199,7 +4228,7 @@ address {
 .aperitivo-natale .aperitivo-foto .photo-frame {
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  border-radius: 0;
 }
 .aperitivo-natale .aperitivo-foto .photo-img {
   object-position: center 28%;
@@ -4216,17 +4245,17 @@ address {
 }
 .aperitivo-voci {
   max-width: 36rem;
-  font-size: 17px;
+  font-size: var(--t-m);
   line-height: 1.45;
 }
 .aperitivo-prezzo {
   margin: 0;
   padding: 6px 14px;
-  background: #b5372e;
-  color: #fffcf4;
+  background: var(--natale-rosso);
+  color: var(--biglietto);
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: 28px;
+  font-size: var(--t-xl);
   line-height: 1;
 }
 .aperitivo-natale .natale-book {
@@ -4275,7 +4304,7 @@ address {
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-s);
   background: transparent;
   color: var(--paper);
   cursor: pointer;
@@ -4286,7 +4315,7 @@ address {
   display: block;
   width: 18px;
   height: 2px;
-  border-radius: 1px;
+  border-radius: var(--r-s);
   background: currentColor;
 }
 .menu-toggle-barre {
@@ -4315,8 +4344,8 @@ address {
   flex-direction: column;
   gap: 12px;
   padding: 12px 22px 28px;
-  background: #1e282b;
-  color: #f6efdf;
+  background: var(--inchiostro);
+  color: var(--carta);
   overflow: auto;
   opacity: 0;
   visibility: hidden;
@@ -4341,12 +4370,12 @@ address {
   align-items: center;
   font-family: var(--font-rokkitt), serif;
   font-weight: 500;
-  font-size: 32px;
+  font-size: var(--t-2xl);
   line-height: 1;
-  color: #f6efdf;
+  color: var(--carta);
 }
 .menu-mobile-voce.is-natale {
-  color: #f3dfa2;
+  color: var(--burro);
 }
 .menu-mobile-azioni {
   display: flex;
@@ -4376,14 +4405,14 @@ html.menu-aperto .callbar {
     gap: 6px;
   }
   .logo {
-    font-size: 14px;
+    font-size: var(--t-s);
     letter-spacing: 0.05em;
     white-space: nowrap;
   }
   .header-tools { gap: 2px; }
   .header-tools .btn-compact {
     padding: 10px 12px;
-    font-size: 14px;
+    font-size: var(--t-s);
   }
   .menu-toggle { display: inline-flex; }
   .menu-mobile { display: flex; }
@@ -4412,7 +4441,7 @@ html.menu-aperto .callbar {
   width: min(220px, 70vw);
   margin: 0;
   padding: 14px 28px 16px 14px;
-  background: #fffcf4;
+  background: var(--biglietto);
   box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.28);
 }
 .albero-nastro {
@@ -4421,9 +4450,9 @@ html.menu-aperto .callbar {
   right: 16px;
   bottom: 0;
   width: 16px;
-  background: #b5372e;
-  border-left: 2px solid #8e2a23;
-  border-right: 2px solid #8e2a23;
+  background: var(--natale-rosso);
+  border-left: 2px solid var(--natale-rosso);
+  border-right: 2px solid var(--natale-rosso);
 }
 .albero-fiocco {
   position: absolute;
@@ -4435,13 +4464,13 @@ html.menu-aperto .callbar {
 .albero-quadro {
   position: relative;
   aspect-ratio: 4 / 5;
-  background: #fffcf4;
+  background: var(--biglietto);
 }
 .albero-galleria {
   padding: 8px 0 12px;
 }
 .albero-galleria h2 {
-  font-size: clamp(32px, 5vw, 48px);
+  font-size: var(--t-4xl);
 }
 .albero-lista {
   display: grid;
@@ -4468,7 +4497,7 @@ html.menu-aperto .callbar {
   position: absolute;
   top: -16px;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--r-pill);
   pointer-events: none;
   animation: cade-neve linear infinite;
 }
@@ -4506,9 +4535,9 @@ html[data-pausa] .natale-lampadina {
   margin: 14px 0 0;
   font-family: var(--font-caveat), cursive;
   font-weight: 700;
-  font-size: 32px;
+  font-size: var(--t-2xl);
   line-height: 1;
-  color: #f3dfa2;
+  color: var(--burro);
   transform: rotate(-3deg);
   transform-origin: left;
 }
@@ -4544,7 +4573,7 @@ html[data-pausa] .natale-lampadina {
 }
 [data-fase="natale"] .ev-photo {
   overflow: hidden;
-  border-radius: 16px 16px 0 0;
+  border-radius: 0;
 }
 [data-fase="natale"] .ev-body {
   padding-right: 36px;
@@ -4557,21 +4586,21 @@ html[data-pausa] .natale-lampadina {
   right: 14px;
   bottom: 0;
   width: 14px;
-  background: #b5372e;
-  border-left: 2px solid #8e2a23;
-  border-right: 2px solid #8e2a23;
+  background: var(--natale-rosso);
+  border-left: 2px solid var(--natale-rosso);
+  border-right: 2px solid var(--natale-rosso);
   pointer-events: none;
   z-index: 2;
 }
 [data-fase="natale"] .novita-tagli > .ev-card {
   overflow: visible;
-  background: #f5f8f9;
-  border: 1px solid #d3dde2;
-  border-radius: 16px;
+  background: var(--biglietto);
+  border: 1px solid rgba(30, 40, 43, 0.18);
+  border-radius: 0;
   box-shadow: 0 1px 0 rgba(30, 40, 43, 0.04), 0 8px 24px -16px rgba(30, 40, 43, 0.25);
 }
 [data-fase="natale"] .novita-tagli > .ev-card.is-next {
-  border: 1px solid #d3dde2;
+  border: 1px solid rgba(30, 40, 43, 0.18);
 }
 [data-fase="natale"] .novita-tagli .ev-card::after,
 [data-fase="natale"] .novita-tagli .ev-card::before {
@@ -4583,24 +4612,24 @@ html[data-pausa] .natale-lampadina {
 }
 [data-fase="natale"] .novita-tagli .ev-dish {
   font-weight: 800;
-  font-size: 20px;
+  font-size: var(--t-l);
   line-height: 1.15;
-  color: #1e282b;
+  color: var(--inchiostro);
 }
 [data-fase="natale"] .novita-tagli .ev-meta {
   margin: 8px 0 16px;
-  font-size: 15px;
+  font-size: var(--t-m);
   line-height: 1.55;
-  color: #3c4a4f;
+  color: rgba(30, 40, 43, 0.85);
 }
 [data-fase="natale"] .novita-tagli .ev-book {
   padding: 0 16px 16px;
 }
 [data-fase="natale"] .novita-tagli .ev-book a {
   min-height: 46px;
-  font-size: 15px;
-  border-color: #1e282b;
-  color: #1e282b;
+  font-size: var(--t-m);
+  border-color: var(--inchiostro);
+  color: var(--inchiostro);
 }
 [data-fase="natale"] .ev-card::before,
 [data-fase="natale"] .menu-row::before {
@@ -4649,7 +4678,7 @@ html[data-pausa] .natale-lampadina {
   height: 22px;
   pointer-events: none;
   background: var(--neve-mucchio) center / 100% 100% no-repeat;
-  filter: drop-shadow(0 1px 0 rgba(26, 36, 40, 0.45));
+  filter: drop-shadow(0 1px 0 rgba(30, 40, 43, 0.45));
 }
 [data-season="inverno"] h2.display,
 [data-season="inverno"] .day,
@@ -4681,17 +4710,17 @@ html[data-pausa] .natale-lampadina {
 }
 [data-season="inverno"] .photo-frame .photo-img,
 [data-season="inverno"] .ev-photo img {
-  border-radius: 16px 16px 0 0;
+  border-radius: 0;
 }
 [data-season="inverno"] .photo-frame .photo-img {
-  border-radius: 22px;
+  border-radius: 0;
 }
 [data-season="inverno"] .ev-grid.novita-tagli {
   padding-top: 18px;
 }
 .neve-fiocco.bianco {
-  color: #fff;
-  filter: drop-shadow(0 0 1px rgba(26, 36, 40, 0.45));
+  color: var(--biglietto);
+  filter: drop-shadow(0 0 1px rgba(30, 40, 43, 0.45));
 }
 @keyframes cade-fiocco {
   0% { transform: translate3d(0, -8vh, 0) rotate(0deg); }
@@ -4705,14 +4734,14 @@ html[data-pausa] .neve-fiocco {
 }
 
 [data-season="inverno"] #prossimamente {
-  background: #1a2428;
-  color: #f4f7f8;
+  background: var(--inchiostro);
+  color: var(--carta);
 }
 [data-season="inverno"] #prossimamente .evento-sheet,
 [data-season="inverno"] #prossimamente .ev-card,
 [data-season="inverno"] #prossimamente .nonna-band,
 [data-season="inverno"] #prossimamente .nonna-sheet {
-  color: #1a2428;
+  color: var(--inchiostro);
 }
 [data-season="inverno"] .natale,
 [data-season="inverno"] .natale-hard,
@@ -4721,27 +4750,27 @@ html[data-pausa] .neve-fiocco {
 [data-season="inverno"] .natale-banner,
 [data-season="inverno"] .menu-mobile,
 [data-season="inverno"] .menu-mobile-voce {
-  color: #f4f7f8;
+  color: var(--carta);
 }
 [data-season="inverno"] .natale-soft,
 [data-season="inverno"] .natale-kicker,
 [data-season="inverno"] .hero-natale-kicker,
 [data-season="inverno"] .menu-mobile-voce.is-natale {
-  color: #cfe3ea;
+  color: var(--tiffany);
 }
 [data-season="inverno"] .natale-info {
-  border-color: #f4f7f8;
+  border-color: var(--carta);
 }
 [data-season="inverno"] .natale-card,
 [data-season="inverno"] .albero-biglietto,
 [data-season="inverno"] .albero-quadro {
-  background: #f4f8f9;
+  background: var(--biglietto);
 }
 [data-season="inverno"] .natale-book,
 [data-season="inverno"] .natale-book:hover,
 [data-season="inverno"] .natale-info:hover,
 [data-season="inverno"] .natale-dettagli:hover {
-  color: #f4f7f8;
+  color: var(--carta);
 }
 
 /* ===== Multipagina (v16): disposizione ispirata al design, colori e font del sito ===== */
@@ -4796,7 +4825,7 @@ main [id] {
   right: 0;
   bottom: 6px;
   height: 2px;
-  border-radius: 1px;
+  border-radius: var(--r-s);
   background: var(--tiffany);
 }
 .header-tools .btn-compact {
@@ -4830,28 +4859,28 @@ main [id] {
   justify-content: space-between;
   gap: 12px;
   min-height: 60px;
-  font-size: 27px;
+  font-size: var(--t-xl);
   border-bottom: 1px solid rgba(246, 239, 223, 0.14);
 }
 .menu-mobile-nota {
   flex: none;
   font-family: var(--font-dm), system-ui, sans-serif;
-  font-size: 13px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--tiffany);
 }
 .menu-mobile-voce.is-natale .menu-mobile-nota {
   padding: 3px 9px;
-  border-radius: 999px;
-  background: #b5372e;
-  color: #fffcf4;
+  border-radius: var(--r-pill);
+  background: var(--natale-rosso);
+  color: var(--biglietto);
 }
 .menu-mobile-motto {
   margin-top: 14px;
   font-family: var(--font-instrument), serif;
   font-style: italic;
-  font-size: 20px;
+  font-size: var(--t-l);
   color: var(--tiffany);
 }
 .menu-mobile-azioni {
@@ -4882,10 +4911,10 @@ main [id] {
 }
 .hero-centro .hero-h1 {
   max-width: none;
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: var(--t-3xl);
 }
 .hero-centro .hero-title {
-  font-size: clamp(52px, 8.4vw, 124px);
+  font-size: var(--t-display);
 }
 .hero-centro .hero-title span {
   display: inline;
@@ -4906,14 +4935,14 @@ main [id] {
   justify-content: center;
 }
 .btn-natale {
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: 15px 28px;
   font-weight: 700;
-  background: #b5372e;
-  color: #fffcf4;
+  background: var(--natale-rosso);
+  color: var(--biglietto);
 }
 .btn-natale:hover {
-  color: #fffcf4;
+  color: var(--biglietto);
 }
 @media (max-width: 760px) {
   .hero-centro .hero-title span {
@@ -4963,7 +4992,7 @@ main [id] {
 .proposta-voci h3 {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 24px;
+  font-size: var(--t-xl);
 }
 .proposta-voci p {
   margin-top: 4px;
@@ -5021,12 +5050,12 @@ main [id] {
   margin-top: 12px;
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--t-l);
 }
 .punti-lista p {
   max-width: 320px;
   margin: 8px auto 0;
-  font-size: 16px;
+  font-size: var(--t-m);
   color: var(--muto-chiaro);
 }
 .giorno-titolo {
@@ -5035,7 +5064,7 @@ main [id] {
   font-family: var(--font-instrument), serif;
   font-style: italic;
   font-weight: 400;
-  font-size: 28px;
+  font-size: var(--t-xl);
   color: var(--tiffany);
 }
 .giorno-carte {
@@ -5053,7 +5082,7 @@ main [id] {
   height: 100%;
   padding: 20px 22px;
   border: 1px solid var(--linea-chiara);
-  border-radius: 16px;
+  border-radius: 0;
   background: rgba(246, 239, 223, 0.04);
   color: var(--carta);
 }
@@ -5062,31 +5091,31 @@ main [id] {
   border-color: var(--tiffany);
 }
 .giorno-carta.is-natale {
-  background: #4a1f1b;
-  border-color: #8e2a23;
+  background: var(--inchiostro);
+  border-color: var(--natale-rosso);
 }
 .giorno-kicker {
-  font-size: 12px;
+  font-size: var(--t-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tiffany);
 }
 .giorno-carta.is-natale .giorno-kicker {
-  color: #f3dfa2;
+  color: var(--burro);
 }
 .giorno-nome {
   font-family: var(--font-rokkitt), serif;
   font-weight: 700;
-  font-size: 21px;
+  font-size: var(--t-l);
   line-height: 1.2;
 }
 .giorno-testo {
-  font-size: 15px;
+  font-size: var(--t-m);
   color: var(--muto-chiaro);
 }
 .giorno-carta.is-natale .giorno-testo {
-  color: #f6efdf;
+  color: var(--carta);
 }
 @media (max-width: 760px) {
   .punti-lista {
@@ -5122,7 +5151,7 @@ main [id] {
   min-height: 48px;
 }
 .menu-pdf-cima span {
-  font-size: 15px;
+  font-size: var(--t-m);
   color: var(--muto-chiaro);
 }
 
@@ -5146,7 +5175,7 @@ main [id] {
   min-height: 120px;
   padding: 24px 28px;
   border: 1.5px dashed var(--linea-chiara);
-  border-radius: 20px;
+  border-radius: 0;
 }
 .mappa-link:hover {
   opacity: 1;
@@ -5181,7 +5210,7 @@ main [id] {
   margin-bottom: 10px;
   font-family: var(--font-rokkitt), serif;
   font-weight: 800;
-  font-size: 17px;
+  font-size: var(--t-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -5213,7 +5242,7 @@ main [id] {
   display: flex;
   justify-content: center;
   gap: 10px;
-  font-size: 15px;
+  font-size: var(--t-m);
   line-height: 1.8;
 }
 .footer-orario dt {
@@ -5263,4 +5292,521 @@ main [id] {
 .feste-sezione-wrap {
   max-width: 560px;
   margin: 0 auto;
+}
+
+/* ===== Design v17 (skill design-duc): livelli, pulsanti, barra, hero, punti, biglietti, footer ===== */
+
+/* Titoli bilanciati, paragrafi senza orfani */
+h1,
+h2,
+h3,
+.display,
+.hero-title {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* Livelli: le decorazioni stanno sotto il contenuto */
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero .skyline,
+.hero .neve-caduta {
+  z-index: var(--z-deco);
+  pointer-events: none;
+}
+.hero-colonna {
+  z-index: var(--z-contenuto);
+}
+.neve-caduta {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-deco);
+}
+.neve-fiocco.bianco {
+  color: var(--biglietto);
+}
+.site-header {
+  z-index: var(--z-header);
+}
+[data-season="inverno"] h2.display,
+[data-season="inverno"] .day,
+[data-season="inverno"] .photo-frame,
+[data-season="inverno"] .ev-photo {
+  isolation: isolate;
+}
+[data-season="inverno"] h2.display::after,
+[data-season="inverno"] .day::after,
+[data-season="inverno"] .aperitivo-natale::before,
+[data-season="inverno"] .photo-frame::after,
+[data-season="inverno"] .ev-photo::after {
+  z-index: -1;
+  top: -22px;
+}
+[data-season="inverno"] .photo-frame .photo-img,
+[data-season="inverno"] .ev-photo img {
+  border-radius: 0;
+}
+
+/* Pulsanti: primario pieno (pillola), secondario a contorno, terziario a mano */
+.btn-secondario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--s-6);
+  border: 2px solid currentColor;
+  border-radius: var(--r-s);
+  font-weight: 700;
+  font-size: var(--t-m);
+  color: inherit;
+  background: transparent;
+}
+.btn-secondario:hover {
+  opacity: 1;
+  background: rgba(246, 239, 223, 0.08);
+}
+.nota-mano {
+  font-family: var(--font-caveat), cursive;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  color: var(--tiffany);
+}
+a.nota-mano {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-style: wavy;
+  text-underline-offset: 6px;
+}
+a.nota-mano:hover {
+  opacity: 1;
+  color: var(--burro);
+}
+
+/* Header: Prenota è un secondario piccolo; su smartphone al massimo 64 px */
+.btn-header {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-width: 1.5px;
+  font-size: var(--t-s);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .header-inner {
+    min-height: 56px;
+    padding-top: var(--s-1);
+    padding-bottom: var(--s-1);
+  }
+  .logo-parola {
+    font-size: var(--t-s);
+  }
+}
+
+/* Avviso delle feste: al massimo due righe, un link solo da 44 px */
+.feste-striscia {
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-4);
+  font-size: var(--t-s);
+  line-height: 1.35;
+}
+.feste-striscia-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  font-weight: 700;
+  color: var(--inchiostro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.feste-timbro.is-sera,
+.feste-timbro.is-sempre {
+  color: var(--inchiostro);
+}
+@media (max-width: 760px) {
+  .feste-striscia {
+    justify-content: flex-start;
+  }
+  .feste-striscia .feste-resto,
+  .feste-striscia .feste-resto-breve {
+    display: none;
+  }
+  .feste-striscia .feste-link {
+    display: none;
+  }
+  .feste-striscia .feste-link-breve {
+    display: inline;
+  }
+}
+
+/* Hero: un primario, un secondario, il Natale come nota a mano */
+.hero-centro .hero-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.hero-centro .hero-actions .pill,
+.hero-centro .hero-actions .btn-secondario {
+  min-height: 52px;
+}
+.hero-centro .hero-actions .btn-secondario {
+  padding: 0 var(--s-6);
+}
+.hero-nota {
+  margin-top: var(--s-3);
+  transform: rotate(-2deg);
+}
+@media (max-width: 760px) {
+  .hero-centro .hero-actions {
+    flex-direction: row;
+    align-self: center;
+  }
+  .hero-centro .hero-actions .pill {
+    padding: 0 var(--s-6);
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero .dash {
+    display: none;
+  }
+}
+
+/* La nostra proposta: carta, spazio sotto l'onda */
+.proposta {
+  background: var(--carta);
+  padding: var(--s-24) var(--s-6);
+}
+.proposta-testo .display {
+  margin-top: var(--s-6);
+}
+@media (max-width: 760px) {
+  .proposta {
+    padding: var(--s-16) var(--s-4);
+  }
+}
+
+/* Tre note a margine, numerate in romano, sfalsate */
+.punti {
+  padding: var(--s-24) var(--s-6);
+}
+.punti-lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-12);
+  text-align: left;
+  counter-reset: none;
+}
+.punti-nota {
+  position: relative;
+  padding-left: var(--s-6);
+  border-left: 1px solid var(--linea-chiara);
+}
+.punti-nota:nth-child(2) {
+  margin-top: var(--s-16);
+}
+.punti-nota:nth-child(3) {
+  margin-top: var(--s-8);
+}
+.punti-numero {
+  display: block;
+  font-family: var(--font-rokkitt), serif;
+  font-weight: 800;
+  font-size: var(--t-3xl);
+  line-height: 1;
+  color: var(--tiffany);
+}
+.punti-murale {
+  display: block;
+  width: auto;
+  height: 88px;
+  max-width: 160px;
+  object-fit: contain;
+  margin: var(--s-4) 0;
+  opacity: 0.9;
+}
+.punti-lista h3 {
+  margin-top: 0;
+  font-family: var(--font-instrument), serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--t-xl);
+}
+.punti-lista p {
+  max-width: 34ch;
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-m);
+  color: var(--muto-chiaro);
+}
+@media (max-width: 860px) {
+  .punti-lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-8);
+  }
+  .punti-nota:nth-child(2) {
+    margin-top: 0;
+    margin-left: var(--s-12);
+  }
+  .punti-nota:nth-child(3) {
+    margin-top: 0;
+    margin-left: var(--s-6);
+  }
+}
+
+/* La cosa del giorno: biglietti */
+.giorno-testa {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: var(--s-4);
+  margin-top: var(--s-24);
+}
+.giorno-titolo {
+  margin: 0;
+  text-align: left;
+  font-size: var(--t-2xl);
+}
+.giorno-nota {
+  margin: 0;
+  transform: rotate(-3deg);
+  color: var(--burro);
+}
+.giorno-carte {
+  list-style: none;
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-6);
+}
+.giorno-carta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--biglietto);
+  color: var(--inchiostro);
+}
+.giorno-carta:hover {
+  opacity: 1;
+  transform: rotate(-0.6deg);
+}
+.giorno-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: var(--s-4) var(--s-3);
+  border-left: 2px dashed var(--linea-media);
+  font-family: var(--font-rokkitt), serif;
+  font-weight: 800;
+  font-size: var(--t-2xl);
+  letter-spacing: 0.04em;
+  color: var(--inchiostro);
+}
+.giorno-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-6);
+}
+.giorno-kicker {
+  font-family: var(--font-caveat), cursive;
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  color: var(--inchiostro-mano);
+}
+.giorno-nome {
+  font-size: var(--t-l);
+}
+.giorno-testo {
+  font-size: var(--t-m);
+  color: var(--testo-muto);
+}
+.giorno-carta.is-natale {
+  background: var(--biglietto);
+  border: 0;
+  box-shadow: inset 6px 0 0 var(--natale-rosso);
+}
+.giorno-carta.is-natale .giorno-numero {
+  color: var(--natale-rosso);
+}
+.giorno-carta.is-natale .giorno-kicker {
+  color: var(--natale-rosso);
+}
+.giorno-carta.is-natale .giorno-testo {
+  color: var(--testo-muto);
+}
+
+/* Barra in basso: due azioni, stesso stile, mai sopra il contenuto */
+.callbar {
+  display: none;
+}
+@media (max-width: 760px) {
+  .callbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom));
+    background: var(--inchiostro);
+    border-top: 1px solid var(--linea-chiara);
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+  .callbar.is-nascosta,
+  html.menu-aperto .callbar {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+  .callbar-azione {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border: 2px solid var(--carta);
+    border-radius: var(--r-s);
+    color: var(--carta);
+    font-weight: 700;
+    font-size: var(--t-m);
+    white-space: nowrap;
+  }
+  .page {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Footer */
+.site-footer {
+  padding-bottom: var(--s-16);
+}
+.footer-tabella-orari {
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-m);
+}
+.footer-tabella-orari th,
+.footer-tabella-orari td {
+  padding: var(--s-1) var(--s-3) var(--s-1) 0;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.footer-tabella-orari th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.footer-tabella-orari td {
+  color: var(--muto-chiaro);
+}
+.footer-legal {
+  max-width: 60ch;
+  margin: var(--s-8) auto 0;
+  font-size: var(--t-s);
+  color: rgba(246, 239, 223, 0.85);
+}
+.footer-pec {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-1);
+  color: var(--tiffany);
+}
+.footer-local {
+  max-width: 440px;
+  margin: var(--s-12) auto 0;
+  text-align: left;
+}
+.footer-local .footer-titolo {
+  text-align: center;
+  font-size: var(--t-s);
+}
+.footer-local ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--s-6);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-local a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-s);
+  color: var(--muto-chiaro);
+  text-decoration: none;
+}
+.footer-local a:hover {
+  opacity: 1;
+  color: var(--tiffany);
+}
+.toilettes-egg {
+  margin-top: var(--s-4);
+  max-width: 320px;
+}
+.toilettes-egg summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: var(--t-s);
+  color: var(--muto-chiaro);
+  list-style: none;
+}
+.toilettes-egg summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Link testuali: area toccabile di almeno 44 px anche dentro le frasi */
+main p a:not(.pill):not(.btn-secondario):not(.nota-mano),
+main li a:not(.pill):not(.btn-secondario),
+main .local-links a,
+main nav a {
+  padding-block: 12px;
+}
+.feste-wa,
+.spinta-link,
+.natale-dettagli,
+.local-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+main nav a,
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.hero-centro .hero-title .soft {
+  font-size: var(--t-3xl);
+}
+.hero-centro .hero-actions .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
 }

@@ -9,7 +9,6 @@ import { indexingEnabled, siteUrl } from "@/lib/site-url";
 import { activeSeason } from "@/lib/season";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
-import { NeveCaduta } from "@/components/NeveCaduta";
 import { loadPublicPhotos, loadSlotArchivio, slotPubblicati } from "@/lib/blob-archive";
 import { restaurantJsonLd } from "@/lib/jsonld";
 import { PausaAnimazioni } from "@/components/PausaAnimazioni";
@@ -82,7 +81,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <JsonLd data={restaurantJsonLd(photos, slotPubblicati(slots))} />
         {children}
-        {stagione?.decorazioni.tipo === "neve" ? <NeveCaduta /> : null}
         <PausaAnimazioni />
         <Analytics />
       </body>
