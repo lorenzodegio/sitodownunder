@@ -10,46 +10,48 @@ export const theme = {
   carta: "#F6EFDF",
   biglietto: "#FFFCF4",
   burro: "#F3DFA2",
-  burroChiaro: "#F7EAC4",
-  salvia: "#A9BCA0",
+  burroChiaro: "#F3DFA2",
+  salvia: "#B9C8AE",
   terracotta: "#E3A08A",
   rame: "#C98A63",
   inchiostroMano: "#B8604A",
   tiffany: "#A6DCCB",
+  /** Rosso di Natale: solo colore stagionale, finché la stagione è attiva. */
+  nataleRosso: "#B5372E",
   /** Fondo pagina già in uso. Non è la carta dei capitoli. */
-  fondo: "#F4F0E6",
-  burroBase: "#F3E2B8",
-  salviaBase: "#8EAE9A",
-  coccio: "#C56A45",
-  muto: "#556163",
-  mutoChiaro: "#A9B4B2",
-  statoNeutro: "#8A9096",
-  statoChiuso: "#E3A6A0",
-  bianco: "#FFFFFF",
-  demo: "#11181A",
-  corda: "#D9D3C4",
-  blush: "#F3D2CE",
-  crema: "#F7F1E4",
-  avorio: "#FFFDF8",
-  muschio: "#3D4A46",
-  ardesia: "#5C6A64",
-  testoMuto: "#3C4A4E",
-  testoFaq: "#2C3A3E",
+  fondo: "#F6EFDF",
+  burroBase: "#F3DFA2",
+  salviaBase: "#B9C8AE",
+  coccio: "#B8604A",
+  muto: "rgba(30, 40, 43, 0.8)",
+  mutoChiaro: "rgba(246, 239, 223, 0.78)",
+  statoNeutro: "rgba(246, 239, 223, 0.6)",
+  statoChiuso: "#E3A08A",
+  bianco: "#FFFCF4",
+  demo: "#1E282B",
+  corda: "rgba(30, 40, 43, 0.18)",
+  blush: "#E3A08A",
+  crema: "#FFFCF4",
+  avorio: "#FFFCF4",
+  muschio: "rgba(30, 40, 43, 0.9)",
+  ardesia: "rgba(30, 40, 43, 0.8)",
+  testoMuto: "rgba(30, 40, 43, 0.85)",
+  testoFaq: "rgba(30, 40, 43, 0.92)",
   barra: "rgba(30, 40, 43, 0.9)",
   linea: "rgba(30, 40, 43, 0.18)",
   lineaMedia: "rgba(30, 40, 43, 0.3)",
   lineaForte: "rgba(30, 40, 43, 0.55)",
-  lineaChiara: "rgba(244, 240, 230, 0.2)",
-  velo: "rgba(244, 240, 230, 0.06)",
-  veloForte: "rgba(244, 240, 230, 0.72)",
-  ombraMorbida: "rgba(244, 240, 230, 0.08)",
+  lineaChiara: "rgba(246, 239, 223, 0.2)",
+  velo: "rgba(246, 239, 223, 0.06)",
+  veloForte: "rgba(246, 239, 223, 0.72)",
+  ombraMorbida: "rgba(246, 239, 223, 0.08)",
   ombra: "rgba(0, 0, 0, 0.7)",
   bagliore: "rgba(166, 220, 203, 0.5)",
   baglioreSpento: "rgba(166, 220, 203, 0)",
   tratteggio: "rgba(243, 223, 162, 0.45)",
   cartaMorbida: "rgba(246, 239, 223, 0.88)",
   cartaVelata: "rgba(246, 239, 223, 0.85)",
-  rigaSalvia: "rgba(169, 188, 160, 0.45)",
+  rigaSalvia: "rgba(185, 200, 174, 0.45)",
 } as const;
 
 export type Theme = typeof theme;
@@ -83,36 +85,7 @@ export function themeStyle(
   style["--coccio"] = theme.coccio;
   style["--fondo-hero"] = season?.fondoHero ?? theme.inchiostro;
   style["--accento"] = season?.accento ?? theme.tiffany;
-  if (season?.fondo) {
-    style["--ink"] = season.fondo;
-    style["--inchiostro"] = season.fondo;
-    style["--hero-bg"] = season.fondo;
-    style["--barra"] = "rgba(26, 36, 40, 0.92)";
-  }
-  if (season?.tiffany) {
-    style["--accent"] = season.tiffany;
-    style["--spot"] = season.tiffany;
-  }
-  if (season?.linea) {
-    style["--rame"] = season.linea;
-    style["--lineD"] = "rgba(185, 198, 204, 0.45)";
-  }
-  if (season?.fondo) {
-    style["--carta"] = "#E7F1F3";
-    style["--paper"] = "#E7F1F3";
-    style["--fondo"] = "#E7F1F3";
-    style["--biglietto"] = "#F4F8F9";
-    style["--crema"] = "#E4EEF0";
-    style["--burro"] = "#CFE3EA";
-    style["--burro-chiaro"] = "#E7F1F3";
-    style["--burro-base"] = "#D5E4E8";
-    style["--butter"] = "#D5E4E8";
-    style["--corda"] = "#C5D3D6";
-    style["--carta-morbida"] = "rgba(231, 241, 243, 0.88)";
-    style["--carta-velata"] = "rgba(231, 241, 243, 0.85)";
-    style["--tratteggio"] = "rgba(207, 227, 234, 0.45)";
-    style["--linea-chiara"] = "rgba(207, 227, 234, 0.35)";
-    style["--avorio"] = "#F4F8F9";
-  }
+  // Le stagioni cambiano solo fondo della hero e accento (livello 1).
+  // Le superfici chiare restano carta e biglietto, il fondo scuro resta inchiostro (skill design-duc).
   return style as CSSProperties;
 }

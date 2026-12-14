@@ -14,7 +14,7 @@ export function LaProposta({ vista }: { vista: SlotVista }) {
         <div className="proposta-testo">
           <span className="rib cap">la nostra proposta</span>
           <h2 id="proposta-title" className="display">
-            Ventimila burger sotto i mari.
+            {"Ventimila burger sotto\u00a0i\u00a0mari."}
           </h2>
           <ul className="proposta-voci">
             {voci.map((voce) => (

@@ -53,23 +53,28 @@ export function Footer() {
         </div>
         <div className="footer-col footer-orari">
           <h2 className="footer-titolo">Orari</h2>
-          <dl>
-            {righeOrari().map((riga) => (
-              <div key={riga.giorni} className="footer-orario">
-                <dt>{riga.giorni}</dt>
-                <dd>{riga.ore}</dd>
-              </div>
-            ))}
-          </dl>
+          <table className="footer-tabella-orari">
+            <tbody>
+              {righeOrari().map((riga) => (
+                <tr key={riga.giorni}>
+                  <th scope="row">{riga.giorni}</th>
+                  <td>{riga.ore}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
       <p className="footer-legal">
         {locale.legalName}
         {" · "}P. IVA {locale.vat}
-        {" · "}PEC <a href={`mailto:${locale.pec}`}>{locale.pec}</a>
+        {" · "}PEC{" "}
+        <a className="footer-pec" href={`mailto:${locale.pec}`}>
+          {locale.pec}
+        </a>
       </p>
       <nav className="footer-local" aria-label="Pagine locali">
-        <p>Ci trovi vicino a…</p>
+        <h2 className="footer-titolo">Ci trovi vicino a…</h2>
         <ul>
           {pagineLocali.map((page) => (
             <li key={page.slug}>
@@ -85,9 +90,8 @@ export function Footer() {
           </span>
         ))}
       </div>
-      <p className="footer-note">{site.footer.note}</p>
       <details className="toilettes-egg">
-        <summary>C’è anche scritto sul muro</summary>
+        <summary>{site.footer.note}</summary>
         <Murale
           src="/murales/mano-toilettes.png"
           alt=""

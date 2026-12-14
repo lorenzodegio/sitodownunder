@@ -28,12 +28,12 @@ export function AvvisoChiusureVivo({ iniziale }: { iniziale: StrisciaFeste }) {
       <span className={`feste-timbro is-${striscia.tono}`}>{striscia.timbro}</span>
       <span className="feste-striscia-testo">
         <strong>{striscia.forte}</strong> <span className="feste-resto">{striscia.resto}</span>
-        {striscia.restoBreve ? <span className="feste-resto-breve">{striscia.restoBreve}</span> : null}{" "}
-        <Link href="/contatti#orari-feste">
-          <span className="feste-link">Orari delle feste →</span>
-          <span className="feste-link-breve">Orari →</span>
-        </Link>
+        {striscia.restoBreve ? <span className="feste-resto-breve">{striscia.restoBreve}</span> : null}
       </span>
+      <Link className="feste-striscia-link" href="/contatti#orari-feste">
+        <span className="feste-link">Orari delle feste →</span>
+        <span className="feste-link-breve">Orari →</span>
+      </Link>
     </aside>
   );
 }

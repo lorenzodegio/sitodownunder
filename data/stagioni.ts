@@ -25,7 +25,7 @@ export type Stagione = {
 
 export const stagioni = {
   autunno: {
-    fondoHero: "#2B2420",
+    fondoHero: theme.inchiostro,
     accento: theme.terracotta,
     rigaHero: true,
     decorazioni: {
@@ -40,15 +40,12 @@ export const stagioni = {
     },
   },
   inverno: {
-    fondoHero: "#1A2428",
-    accento: "#CFE3EA",
-    fondo: "#1A2428",
-    tiffany: "#A6DCCB",
-    linea: "#B9C6CC",
+    fondoHero: theme.inchiostro,
+    accento: theme.tiffany,
     rigaHero: true,
     decorazioni: {
       tipo: "neve",
-      colori: { fiocco: "#F4F8F8" },
+      colori: { fiocco: theme.biglietto },
     },
   },
 } as const satisfies Record<string, Stagione>;
