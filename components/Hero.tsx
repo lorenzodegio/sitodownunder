@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Decorazioni } from "@/components/Decorazioni";
+import { NeveCaduta } from "@/components/NeveCaduta";
 import { Nuvole } from "@/components/Nuvole";
 import { OpeningBadge } from "@/components/OpeningBadge";
 import { site } from "@/content/site";
-import { theme } from "@/data/theme";
 import { nataleAttivo } from "@/lib/natale";
+import { stagioneAttiva } from "@/lib/season";
 import { URL_NATALE, URL_PDF } from "@/lib/navigazione";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -24,9 +25,11 @@ const stars = [
 export async function Hero() {
   const [lunch, ape, cena, again] = site.hero.lines;
   const natale = nataleAttivo();
+  const neve = (await stagioneAttiva())?.decorazioni.tipo === "neve";
 
   return (
     <section className="hero hero-centro">
+      {neve ? <NeveCaduta /> : null}
       <svg className="skyline" aria-hidden="true" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice">
         <g fill="var(--fondo)">
           {stars.map(([cx, cy, r, delay]) => (
@@ -60,7 +63,7 @@ export async function Hero() {
           </Link>
         ) : null}
       </div>
-      <Nuvole color={theme.carta} />
+      <Nuvole color="var(--carta)" />
     </section>
   );
 }

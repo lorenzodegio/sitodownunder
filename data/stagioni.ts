@@ -12,14 +12,13 @@ export type ColoriNeve = {
   fiocco: string;
 };
 
-/** Solo i campi che una stagione può cambiare. `fondo`, `tiffany` e `linea` li usa l’inverno. */
+/** Solo i campi che una stagione può cambiare. `carta` e `biglietto` li usa l’inverno (bianco freddo). */
 export type Stagione = {
   fondoHero: string;
   accento: string;
   rigaHero: boolean;
-  fondo?: string;
-  tiffany?: string;
-  linea?: string;
+  carta?: string;
+  biglietto?: string;
   decorazioni: { tipo: "foglie"; colori: ColoriFoglie } | { tipo: "neve"; colori: ColoriNeve };
 };
 
@@ -43,6 +42,8 @@ export const stagioni = {
     fondoHero: theme.inchiostro,
     accento: theme.tiffany,
     rigaHero: true,
+    carta: theme.invernoCarta,
+    biglietto: theme.invernoBiglietto,
     decorazioni: {
       tipo: "neve",
       colori: { fiocco: theme.biglietto },

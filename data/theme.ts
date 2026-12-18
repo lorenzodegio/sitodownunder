@@ -18,6 +18,9 @@ export const theme = {
   tiffany: "#A6DCCB",
   /** Rosso di Natale: solo colore stagionale, finché la stagione è attiva. */
   nataleRosso: "#B5372E",
+  /** Bianco freddo dell'inverno: prende il posto di carta e biglietto solo finché la stagione è attiva. */
+  invernoCarta: "#F0F4F7",
+  invernoBiglietto: "#FAFCFD",
   /** Fondo pagina già in uso. Non è la carta dei capitoli. */
   fondo: "#F6EFDF",
   burroBase: "#F3DFA2",
@@ -62,7 +65,12 @@ function kebab(name: string) {
 
 /** Variabili applicate su <html>. I nomi storici (--ink, --paper, …) restano alias. */
 export function themeStyle(
-  season?: { fondoHero: string; accento: string; fondo?: string; tiffany?: string; linea?: string } | null,
+  season?: {
+    fondoHero: string;
+    accento: string;
+    carta?: string;
+    biglietto?: string;
+  } | null,
 ): React.CSSProperties {
   const style: Record<string, string> = {};
   for (const [name, value] of Object.entries(theme)) {
@@ -85,7 +93,14 @@ export function themeStyle(
   style["--coccio"] = theme.coccio;
   style["--fondo-hero"] = season?.fondoHero ?? theme.inchiostro;
   style["--accento"] = season?.accento ?? theme.tiffany;
-  // Le stagioni cambiano solo fondo della hero e accento (livello 1).
-  // Le superfici chiare restano carta e biglietto, il fondo scuro resta inchiostro (skill design-duc).
+  // Le stagioni cambiano fondo della hero e accento (livello 1).
+  // L'inverno, su richiesta di Lorenzo (18/12/2026), porta anche le superfici chiare su un bianco freddo:
+  // carta e biglietto cambiano valore, tutto il resto del sito le legge dalle stesse variabili.
+  if (season?.carta) {
+    for (const nome of ["--carta", "--fondo", "--paper"]) style[nome] = season.carta;
+  }
+  if (season?.biglietto) {
+    for (const nome of ["--biglietto", "--bianco", "--crema", "--avorio"]) style[nome] = season.biglietto;
+  }
   return style as CSSProperties;
 }
