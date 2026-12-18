@@ -17,14 +17,18 @@ const lampadine: Array<[number, number]> = [
   [1340, 8],
 ];
 
-/** Filo di luci sotto l’header. Si accende in sequenza, poi resta un respiro lento. */
-export function Lucine() {
+/**
+ * Filo di luci sotto l’header. Si accende in sequenza, poi resta un respiro lento.
+ * Su una pagina che comincia chiara filo e portalampade sono inchiostro; le lampadine restano colorate.
+ */
+export function Lucine({ suChiaro = false }: { suChiaro?: boolean }) {
+  const filo = suChiaro ? "#1E282B" : "#F6EFDF";
   return (
-    <svg className="lucine" aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none">
-      <path d="M0 2 Q720 38 1440 2" fill="none" stroke="#F6EFDF" strokeOpacity="0.4" strokeWidth="1.6" />
+    <svg className={suChiaro ? "lucine is-su-chiaro" : "lucine"} aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none">
+      <path d="M0 2 Q720 38 1440 2" fill="none" stroke={filo} strokeOpacity={suChiaro ? 0.85 : 0.4} strokeWidth="1.6" />
       {lampadine.map(([x, y], index) => (
         <g key={x} transform={`translate(${x} ${y})`}>
-          <rect x="-2.5" y="-2" width="5" height="4" rx="1" fill="#F6EFDF" opacity="0.45" />
+          <rect x="-2.5" y="-2" width="5" height="4" rx="1" fill={filo} opacity={suChiaro ? 0.9 : 0.45} />
           <ellipse
             className="lucine-lampadina"
             cx="0"

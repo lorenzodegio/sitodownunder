@@ -16,6 +16,7 @@ export type VoceMobile = {
 
 export const URL_NATALE = "/cene-di-natale";
 export const URL_PDF = "/menu/pdf";
+export const URL_INFO = "/info";
 
 /** Navbar da desktop. «Natale» c'è solo finché la pagina è accesa. */
 export function pagineNav(natale: boolean): Pagina[] {
@@ -25,6 +26,7 @@ export function pagineNav(natale: boolean): Pagina[] {
     { href: "/pranzo", label: "Pranzo" },
     { href: "/eventi", label: "Eventi" },
     ...(natale ? [{ href: URL_NATALE, label: "Natale" }] : []),
+    { href: URL_INFO, label: "Info e orari" },
     { href: "/contatti", label: "Contatti" },
   ];
 }
@@ -36,7 +38,8 @@ export function vociMobile(natale: boolean): VoceMobile[] {
     { href: URL_PDF, label: "Menù PDF", nota: "scarica ↓", scarica: true },
     { href: "/eventi", label: "Eventi e aperitivi" },
     ...(natale ? [{ href: URL_NATALE, label: "Natale", nota: "dicembre", evidenza: true }] : []),
-    { href: "/contatti", label: "Orari e contatti" },
+    { href: URL_INFO, label: "Info e orari", nota: "orari e feste" },
+    { href: "/contatti", label: "Contatti" },
   ];
 }
 
@@ -59,8 +62,8 @@ export const ANCORE_VECCHIE: Readonly<Record<string, string>> = {
   "format-nonna": "/eventi#format-nonna",
   "format-domenica": "/eventi#format-domenica",
   "aperitivo-natale-2026": "/eventi#aperitivo-natale-2026",
-  info: "/contatti",
-  "orari-feste": "/contatti#orari-feste",
+  info: "/info",
+  "orari-feste": "/info#orari-feste",
   zona: "/contatti#zona",
   faq: "/contatti#faq",
   natale: URL_NATALE,

@@ -21,12 +21,12 @@ try {
   assert.equal(nataleAttivo(prima), true, "6 gennaio: pagina accesa");
   assert.equal(nataleAttivo(dopo), false, "7 gennaio: pagina spenta");
 
-  assert.deepEqual(etichette(nataleAttivo(prima)), ["Home", "Menù", "Pranzo", "Eventi", "Natale", "Contatti"]);
-  assert.deepEqual(etichette(nataleAttivo(dopo)), ["Home", "Menù", "Pranzo", "Eventi", "Contatti"]);
+  assert.deepEqual(etichette(nataleAttivo(prima)), ["Home", "Menù", "Pranzo", "Eventi", "Natale", "Info e orari", "Contatti"]);
+  assert.deepEqual(etichette(nataleAttivo(dopo)), ["Home", "Menù", "Pranzo", "Eventi", "Info e orari", "Contatti"]);
 
   assert.deepEqual(
     vociMobile(nataleAttivo(prima)).map((voce) => voce.label),
-    ["Pranzo del giorno", "Menù PDF", "Eventi e aperitivi", "Natale", "Orari e contatti"],
+    ["Pranzo del giorno", "Menù PDF", "Eventi e aperitivi", "Natale", "Info e orari", "Contatti"],
   );
   assert.ok(!vociMobile(nataleAttivo(dopo)).some((voce) => voce.href === "/cene-di-natale"), "niente Natale dopo il 6");
   assert.equal(vociMobile(false).find((voce) => voce.label === "Menù PDF")?.href, "/menu/pdf");

@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Decorazioni } from "@/components/Decorazioni";
-import { NeveCaduta } from "@/components/NeveCaduta";
 import { Nuvole } from "@/components/Nuvole";
 import { OpeningBadge } from "@/components/OpeningBadge";
 import { site } from "@/content/site";
 import { theme } from "@/data/theme";
 import { nataleAttivo } from "@/lib/natale";
-import { stagioneAttiva } from "@/lib/season";
 import { URL_NATALE, URL_PDF } from "@/lib/navigazione";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -26,7 +24,6 @@ const stars = [
 export async function Hero() {
   const [lunch, ape, cena, again] = site.hero.lines;
   const natale = nataleAttivo();
-  const neve = (await stagioneAttiva())?.decorazioni.tipo === "neve";
 
   return (
     <section className="hero hero-centro">
@@ -37,7 +34,6 @@ export async function Hero() {
           ))}
         </g>
       </svg>
-      {neve ? <NeveCaduta /> : null}
       <Decorazioni dove="hero" />
       <div className="hero-colonna">
         <Image className="hero-logo in d1" src="/logo-duc.svg" alt="Logo Down Under Cafè" width={112} height={112} unoptimized priority />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cucitura } from "@/components/Cucitura";
 import { Info } from "@/components/Info";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFrame } from "@/components/SiteFrame";
@@ -6,9 +7,9 @@ import { Zona } from "@/components/Zona";
 import { locale } from "@/data/locale";
 import { contattiJsonLd } from "@/lib/jsonld";
 
-const title = "Orari, contatti e come arrivare";
+const title = "Contatti e come arrivare";
 const description =
-  "Down Under Cafè, Via I Maggio 1, 20043 Vanzago (MI). Orari della settimana, telefono 338 439 5727, WhatsApp, indicazioni da Rho, Pregnana e dalla Fiera.";
+  "Down Under Cafè, Via I Maggio 1, 20043 Vanzago (MI). Telefono 338 439 5727, WhatsApp, indicazioni da Rho, Pregnana e dalla Fiera.";
 
 export const metadata: Metadata = {
   title,
@@ -39,6 +40,7 @@ export default function ContattiPage() {
           </span>
         </a>
       </section>
+      <Cucitura da="ink" a="fondo" motivo="mare" />
       <Zona />
     </SiteFrame>
   );

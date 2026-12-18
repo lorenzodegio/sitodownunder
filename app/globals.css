@@ -5960,3 +5960,120 @@ main > .hero:first-child {
 .btn-header {
   font-size: var(--t-m);
 }
+
+/* ===== 18 dicembre, giro 2: Info e orari, pagine ripulite, niente neve ===== */
+
+/* Niente neve: né cappucci sui titoli e sui riquadri, né fiocchi che cadono */
+[data-season="inverno"] h2.display::after,
+[data-season="inverno"] .day::after,
+[data-season="inverno"] .aperitivo-natale::before,
+[data-season="inverno"] .photo-frame::after,
+[data-season="inverno"] .ev-photo::after,
+[data-season="inverno"] .novita-tagli .ev-photo::after,
+[data-season="inverno"] .aperitivo-natale .photo-frame::after {
+  content: none;
+  display: none;
+}
+.proposta-neve,
+.neve-caduta,
+.neve-fiocco {
+  display: none;
+}
+
+/* Eventi: tutta la prima parte su inchiostro, in ogni stagione */
+.pagina-testa-scura {
+  background: var(--inchiostro);
+  color: var(--carta);
+  padding-bottom: 0;
+}
+.pagina-testa-scura .rib {
+  color: var(--inchiostro);
+}
+#prossimamente {
+  background: var(--inchiostro);
+  color: var(--carta);
+  padding-top: var(--s-12);
+}
+#prossimamente .evento-sheet,
+#prossimamente .ev-card,
+#prossimamente .nonna-band,
+#prossimamente .nonna-sheet {
+  color: var(--inchiostro);
+}
+.prossimamente-titolo {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--t-2xl);
+  line-height: 1.1;
+  color: var(--tiffany);
+  margin: 0;
+}
+
+/* Pranzo: la pagina è tutta scura e il riquadro va da bordo a bordo */
+#pranzo.pranzo-scuro {
+  background: var(--inchiostro);
+  padding-left: 0;
+  padding-right: 0;
+}
+#pranzo.pranzo-scuro .sheet-ink {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* Info e orari */
+.info-orari-pagina .head {
+  margin-bottom: var(--s-6);
+}
+.info-orari-griglia {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8);
+  align-items: start;
+  margin-top: var(--s-8);
+}
+.info-orari-griglia.is-sola {
+  grid-template-columns: minmax(0, 560px);
+}
+@media (max-width: 860px) {
+  .info-orari-griglia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Contatti senza orari: le tre voci in fila */
+.info-solo-contatti {
+  grid-template-columns: minmax(0, 1fr);
+}
+.contacts-righe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8);
+  flex-direction: unset;
+}
+@media (max-width: 960px) {
+  .contacts-righe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Lucine su una pagina che comincia chiara: filo e portalampade d'inchiostro */
+.lucine.is-su-chiaro {
+  filter: none;
+}
+.info-orari-pagina .hours-card {
+  color: var(--inchiostro);
+}
+/* Natale in testa alla pagina: basta il filo di lucine dell'header */
+main > #natale:nth-child(-n + 2) .natale-luci {
+  display: none;
+}
+main > #natale:last-child,
+main > #natale:nth-last-child(1) {
+  border-bottom: 0;
+}
+/* Pranzo: niente vuoto prima dell'ondina */
+#pranzo.pranzo-scuro {
+  padding-bottom: 0;
+}
