@@ -39,7 +39,13 @@ export function Cucitura({
   const id = `cu${useId().replace(/:/g, "")}`;
   const fascia = fasce[motivo];
   const corpo = (
-    <div className="cucitura cucitura-onda" style={{ background: tono[da] }} aria-hidden="true">
+    <div
+      className="cucitura cucitura-onda"
+      // Gli ultimi pixel sono già del colore sotto: sui telefoni ad alta densità
+      // il bordo basso dell'onda non lascia più una riga chiara.
+      style={{ background: `linear-gradient(to bottom, ${tono[da]} calc(100% - 6px), ${tono[a]} calc(100% - 6px))` }}
+      aria-hidden="true"
+    >
       <svg className="cucitura-svg cucitura-deriva" viewBox="0 0 2000 40" preserveAspectRatio="none">
         <defs>
           <pattern id={id} width={fascia.w} height="40" patternUnits="userSpaceOnUse">

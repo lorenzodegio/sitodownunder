@@ -25,7 +25,7 @@ I test sono gli script `scripts/verifica-*.ts` (Natale, martedì, fase, proposte
 - `app/page.tsx` home a capitoli; `app/menu/` menù HTML e `/menu/pdf`; `app/[slug]/` pagine di zona (dati in `data/pagine-locali.ts`); `app/cene-di-natale/`.
 - `app/admin/` archivio protetto (Basic auth in `middleware.ts` + cookie, `lib/admin-auth.ts`); `/admin/foto` per gli slot foto.
 - `app/api/`: `pranzo` (salva il JSON del menù pranzo), `upload`, `foto`, `foto-slot`, `admin/foto/*` (API foto, contratto in `docs/API-FOTO.md`), `archivio`, `mese`. `app/media/[...path]` serve i file del Blob privato.
-- `components/` una sezione per file (Hero, Menu, Pranzo, Prossimamente, Info, HoursTable, OpeningBadge, Header, Footer, CallBar…).
+- `components/` una sezione per file (Hero, Menu, Pranzo, Prossimamente, Info, HoursTable, OpeningBadge, Header, Footer…).
 - `content/site.ts` testi della home.
 - Fonti dati in `data/`:
   - pranzo: JSON su Blob via `/admin` → `lib/pranzo-settimana.ts`, `components/MenuPranzoSettimana.tsx`;

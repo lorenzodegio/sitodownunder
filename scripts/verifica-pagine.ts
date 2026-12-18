@@ -21,15 +21,16 @@ try {
   assert.equal(nataleAttivo(prima), true, "6 gennaio: pagina accesa");
   assert.equal(nataleAttivo(dopo), false, "7 gennaio: pagina spenta");
 
-  assert.deepEqual(etichette(nataleAttivo(prima)), ["Home", "Menù", "Pranzo", "Eventi", "Natale", "Contatti"]);
-  assert.deepEqual(etichette(nataleAttivo(dopo)), ["Home", "Menù", "Pranzo", "Eventi", "Contatti"]);
+  assert.deepEqual(etichette(nataleAttivo(prima)), ["Home", "Menù", "Pranzo", "Eventi", "Natale", "Info e orari", "Contatti"]);
+  assert.deepEqual(etichette(nataleAttivo(dopo)), ["Home", "Menù", "Pranzo", "Eventi", "Info e orari", "Contatti"]);
 
   assert.deepEqual(
     vociMobile(nataleAttivo(prima)).map((voce) => voce.label),
-    ["Pranzo del giorno", "Menù PDF", "Eventi e aperitivi", "Natale", "Orari e contatti"],
+    ["Pranzo del giorno", "Menù", "Eventi e aperitivi", "Natale", "Info e orari", "Contatti"],
   );
   assert.ok(!vociMobile(nataleAttivo(dopo)).some((voce) => voce.href === "/cene-di-natale"), "niente Natale dopo il 6");
-  assert.equal(vociMobile(false).find((voce) => voce.label === "Menù PDF")?.href, "/menu/pdf");
+  assert.equal(vociMobile(false).find((voce) => voce.label === "Menù")?.href, "/menu", "dal menu si va alla pagina, niente download");
+  assert.ok(vociMobile(true).every((voce) => !voce.nota && !voce.scarica && !voce.evidenza), "voci senza note né evidenze");
 
   assert.ok(carteDelGiorno(new Date("2026-12-15T10:00:00+01:00")).some((carta) => carta.natale), "a dicembre c'è la card di Natale");
   assert.ok(!carteDelGiorno(dopo).some((carta) => carta.natale), "dopo il 6 gennaio la card di Natale sparisce");

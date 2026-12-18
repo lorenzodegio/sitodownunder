@@ -13,7 +13,7 @@ const TAPPE = [
 export function Pranzo({ livello = "h2" }: { livello?: "h1" | "h2" }) {
   const Titolo = livello;
   return (
-    <section id="pranzo" className="section-tight ground-biglietto" aria-labelledby="pranzo-title">
+    <section id="pranzo" className="section-tight pranzo-scuro" aria-labelledby="pranzo-title">
       <Decorazioni dove="pranzo" />
       <div className="wrap sheet-ink">
         <div className="head">

@@ -46,7 +46,7 @@ export default async function PaginaLocale({ params }: Props) {
   const photos = await loadPublicPhotos();
 
   return (
-    <SiteFrame>
+    <SiteFrame testaChiara>
       <JsonLd data={localJsonLd(page)} />
       <LocalArticle page={page} photos={photos[page.photoSection]} />
     </SiteFrame>

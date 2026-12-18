@@ -10,10 +10,12 @@ import { computeOpening } from "../lib/opening";
 const roma = (iso: string) => new Date(iso);
 
 assert.equal(strisciaFeste(roma("2026-11-29T12:00:00+01:00")), null);
-assert.equal(strisciaFeste(roma("2026-12-04T12:00:00+01:00"))?.forte, "Lunedì 7 e martedì 8 dicembre siamo chiusi.");
-assert.equal(strisciaFeste(roma("2026-12-04T12:00:00+01:00"))?.restoBreve, "Buon ponte!");
-assert.equal(strisciaFeste(roma("2026-12-07T10:00:00+01:00"))?.forte, "Oggi siamo chiusi per il ponte.");
-assert.equal(strisciaFeste(roma("2026-12-09T10:00:00+01:00"))?.forte, "Dal 24 dicembre al 1 gennaio siamo chiusi.");
+// La striscia compare solo da quando si chiude (24 dicembre, ora di Roma).
+assert.equal(strisciaFeste(roma("2026-12-04T12:00:00+01:00")), null);
+assert.equal(strisciaFeste(roma("2026-12-18T12:00:00+01:00")), null, "il 18 dicembre il locale è aperto: niente striscia");
+assert.equal(strisciaFeste(roma("2026-12-23T23:59:00+01:00")), null, "il 23 sera ancora niente");
+assert.equal(strisciaFeste(roma("2026-12-23T23:10:00Z"))?.forte, "Dal 24 dicembre al 1 gennaio siamo chiusi.", "00:10 del 24 a Roma");
+assert.equal(strisciaFeste(roma("2027-01-01T20:00:00+01:00"))?.timbro, "CHIUSI");
 assert.equal(strisciaFeste(roma("2027-01-02T10:00:00+01:00"))?.timbro, "SOLO SERA");
 assert.equal(strisciaFeste(roma("2027-01-07T00:10:00+01:00")), null);
 

@@ -189,10 +189,17 @@ export function eventiJsonLd(photos: Record<FotoSection, PublicPhoto[]>) {
 }
 
 /** FAQPage sta solo qui. */
+export function infoJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [breadcrumb("Info e orari", "/info")],
+  };
+}
+
 export function contattiJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@graph": [breadcrumb("Orari e contatti", "/contatti"), faqNode(homeFaq, `${siteUrl()}/contatti#faq`)],
+    "@graph": [breadcrumb("Contatti", "/contatti"), faqNode(homeFaq, `${siteUrl()}/contatti#faq`)],
   };
 }
 
