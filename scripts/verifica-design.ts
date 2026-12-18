@@ -42,6 +42,8 @@ const PALETTE = [
   theme.inchiostroMano,
   theme.tiffany,
   theme.nataleRosso,
+  theme.invernoCarta,
+  theme.invernoBiglietto,
 ];
 
 function rgb(hex: string): string {
