@@ -20,7 +20,7 @@ export const revalidate = 3600;
 
 export default function PranzoPage() {
   return (
-    <SiteFrame>
+    <SiteFrame fineScura>
       <JsonLd data={pranzoJsonLd()} />
       <Pranzo livello="h1" />
     </SiteFrame>

@@ -9,7 +9,7 @@ import { pagineNav, vociMobile } from "@/lib/navigazione";
 import { faseDecorazione } from "@/lib/season";
 import { whatsappLink } from "@/lib/whatsapp";
 
-export async function Header() {
+export async function Header({ testaChiara = false }: { testaChiara?: boolean }) {
   const fase = await faseDecorazione();
   const natale = nataleAttivo();
 
@@ -35,7 +35,7 @@ export async function Header() {
           />
         </div>
       </div>
-      {fase === "natale" ? <Lucine /> : null}
+      {fase === "natale" ? <Lucine suChiaro={testaChiara} /> : null}
     </header>
   );
 }

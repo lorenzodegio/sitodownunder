@@ -21,7 +21,7 @@ import path from "node:path";
 import { chromium, type Page } from "playwright-core";
 import { theme } from "../data/theme";
 
-const PAGINE = ["/", "/menu", "/pranzo", "/eventi", "/cene-di-natale", "/contatti"];
+const PAGINE = ["/", "/menu", "/pranzo", "/eventi", "/cene-di-natale", "/info", "/contatti"];
 const VISTE = [
   { nome: "390", width: 390, height: 844, mobile: true },
   { nome: "1440", width: 1440, height: 900, mobile: false },

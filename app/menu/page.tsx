@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cucitura } from "@/components/Cucitura";
 import { JsonLd } from "@/components/JsonLd";
 import { Menu } from "@/components/Menu";
 import { NovitaCapitolo } from "@/components/NovitaCapitolo";
@@ -36,6 +37,7 @@ export default async function MenuPage() {
     <SiteFrame>
       <JsonLd data={menuJsonLd()} />
       <Menu vista={vista} livello="h1" />
+      <Cucitura da="ink" a="fondo" motivo="mare" />
       <NovitaCapitolo vista={vista} />
     </SiteFrame>
   );

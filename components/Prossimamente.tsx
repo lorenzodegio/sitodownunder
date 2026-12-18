@@ -27,10 +27,9 @@ export function Prossimamente({ photos, vista }: { photos: readonly PublicPhoto[
       <Decorazioni dove="paper" />
       <div className="chapter-wrap chapter-stack">
         <div className="chapter-intro">
-          <h2 id="prossimamente-title" className="display">
+          <h2 id="prossimamente-title" className="prossimamente-titolo">
             Prossimamente
           </h2>
-          <p className="chapter-lead">Aperitivi ed eventi. Ogni data è un’offerta, con il suo prezzo.</p>
         </div>
 
         {aperitivo ? <AperitivoNatale evento={aperitivo} /> : null}

@@ -30,7 +30,7 @@ export function AvvisoChiusureVivo({ iniziale }: { iniziale: StrisciaFeste }) {
         <strong>{striscia.forte}</strong> <span className="feste-resto">{striscia.resto}</span>
         {striscia.restoBreve ? <span className="feste-resto-breve">{striscia.restoBreve}</span> : null}
       </span>
-      <Link className="feste-striscia-link" href="/contatti#orari-feste">
+      <Link className="feste-striscia-link" href="/info#orari-feste">
         <span className="feste-link">Orari delle feste →</span>
         <span className="feste-link-breve">Orari →</span>
       </Link>

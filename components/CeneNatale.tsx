@@ -63,8 +63,15 @@ function WhatsApp() {
   );
 }
 
-export function CeneNatale({ albero = null }: { albero?: SlotRecord | null }) {
+export function CeneNatale({
+  albero = null,
+  livello = "h2",
+}: {
+  albero?: SlotRecord | null;
+  livello?: "h1" | "h2";
+}) {
   if (!nataleAttivo()) return null;
+  const Titolo = livello;
 
   return (
     <section id="natale" className={`${caveat.variable} natale`} aria-labelledby="natale-title">
@@ -103,10 +110,10 @@ export function CeneNatale({ albero = null }: { albero?: SlotRecord | null }) {
         <div className={albero ? "natale-testa ha-albero" : "natale-testa"}>
           <div>
             <p className="natale-kicker">Natale a bordo</p>
-            <h2 id="natale-title" className="natale-title">
+            <Titolo id="natale-title" className="natale-title">
               <span className="natale-soft">Il giro del Natale</span>
               <span className="natale-hard">in tre menù</span>
-            </h2>
+            </Titolo>
             <p className="natale-lead">{natale.sottotitolo}</p>
           </div>
           {albero ? <BigliettoAlbero record={albero} /> : null}
@@ -153,7 +160,7 @@ export function CeneNatale({ albero = null }: { albero?: SlotRecord | null }) {
 
         {aperitivoNatale() ? (
           <p className="natale-aperitivo">
-            <Link href={`#${ID_APERITIVO_NATALE}`}>
+            <Link href={`/eventi#${ID_APERITIVO_NATALE}`}>
               E domenica 20 dicembre, dalle 18 alle 20: l&apos;aperitivo di Natale a buffet, 15 € →
             </Link>
           </p>
@@ -163,9 +170,6 @@ export function CeneNatale({ albero = null }: { albero?: SlotRecord | null }) {
           <a className="natale-info" href={site.phone.tel}>
             Chiedi info · {site.phone.display}
           </a>
-          <Link className="natale-dettagli" href="/cene-di-natale">
-            Tutti i dettagli sulla pagina Cene di Natale →
-          </Link>
         </div>
       </div>
     </section>
