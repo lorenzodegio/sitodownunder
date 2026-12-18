@@ -6077,3 +6077,7 @@ main > #natale:nth-last-child(1) {
 #pranzo.pranzo-scuro {
   padding-bottom: 0;
 }
+/* Menu aperto: le lucine non passano sopra le voci */
+.site-header:has(.menu-toggle.is-open) .lucine {
+  display: none;
+}
