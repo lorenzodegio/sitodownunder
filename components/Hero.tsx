@@ -36,16 +36,6 @@ export async function Hero() {
             <circle key={`${cx}-${cy}`} className="tw" style={delay ? { animationDelay: delay } : undefined} cx={cx} cy={cy} r={r} />
           ))}
         </g>
-        <path
-          className="dash"
-          d="M-20 575C260 540 460 596 720 560S1180 528 1420 548"
-          fill="none"
-          stroke="var(--fondo)"
-          strokeOpacity={0.35}
-          strokeWidth={2}
-          strokeDasharray="6 10"
-          strokeLinecap="round"
-        />
       </svg>
       {neve ? <NeveCaduta /> : null}
       <Decorazioni dove="hero" />

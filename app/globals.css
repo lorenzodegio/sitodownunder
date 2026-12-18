@@ -3517,7 +3517,7 @@ address {
 }
 @media (max-width: 760px) {
   .page {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: 0;
   }
 }
 @media (min-width: 800px) {
@@ -5691,7 +5691,7 @@ a.nota-mano:hover {
     white-space: nowrap;
   }
   .page {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: 0;
   }
 }
 
@@ -5809,4 +5809,154 @@ main nav a,
   justify-content: center;
   padding-top: 0;
   padding-bottom: 0;
+}
+
+/* ===== Ritocchi del 18 dicembre: tasti uguali, niente barra, sezioni ===== */
+
+/* Tutti i tasti hanno la stessa forma: pillola, 48 px, testo centrato. Colori e riempimento restano per sezione. */
+.pill:not(.chip),
+.btn-solid,
+.btn-ghost,
+.btn-ink,
+.btn-ink-ghost,
+.btn-natale,
+.btn-secondario,
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: 0 var(--s-6);
+  border-width: 2px;
+  border-style: solid;
+  border-radius: var(--r-pill);
+  font-family: var(--font-dm), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: var(--t-m);
+  line-height: 1.2;
+  text-align: center;
+  box-sizing: border-box;
+}
+.btn-solid,
+.btn-ink,
+.btn-natale,
+.pdf-btn {
+  border-color: transparent;
+}
+.btn-secondario {
+  border-color: currentColor;
+}
+.btn-header {
+  min-height: 44px;
+  font-size: var(--t-s);
+}
+
+/* Due tasti affiancati: stessa larghezza, allineati */
+.hero-centro .hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 440px);
+  gap: var(--s-3);
+}
+.hero-centro .hero-actions .pill,
+.hero-centro .hero-actions .btn-secondario {
+  min-height: 52px;
+  width: 100%;
+}
+.menu-mobile-azioni .menu-mobile-azione {
+  flex: 1 1 0;
+}
+
+/* Niente barra in basso */
+.callbar {
+  display: none !important;
+}
+
+/* Navbar attaccata alla hero, senza filo chiaro sotto */
+.site-header {
+  border-bottom: 0;
+}
+.site-header + main > .hero:first-child,
+main > .hero:first-child {
+  margin-top: -1px;
+}
+
+/* La nostra proposta: titolo che sta nella sua colonna, foto più contenuta */
+.proposta-wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  max-width: 1100px;
+}
+.proposta-testo .display {
+  font-size: var(--t-4xl);
+  overflow-wrap: anywhere;
+}
+.proposta-foto .photo-frame {
+  max-width: 440px;
+  margin-left: auto;
+}
+@media (max-width: 860px) {
+  .proposta-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proposta-foto .photo-frame {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+/* Ultima sezione scura + footer: una sezione sola, divisa da un'ondina tratteggiata che scorre */
+.onda-tratteggiata {
+  background: var(--inchiostro);
+  overflow: hidden;
+  padding: var(--s-6) 0;
+  line-height: 0;
+}
+.onda-tratteggiata svg {
+  display: block;
+  width: 200%;
+  height: 24px;
+  animation: onda-scorre 40s linear infinite;
+}
+.onda-tratteggiata-linea {
+  fill: none;
+  stroke: var(--biglietto);
+  stroke-opacity: 0.7;
+  stroke-width: 2;
+  stroke-dasharray: 8 10;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes onda-scorre {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onda-tratteggiata svg {
+    animation: none;
+  }
+}
+.punti {
+  padding-bottom: var(--s-12);
+}
+.onda-tratteggiata + .site-footer {
+  padding-top: var(--s-12);
+}
+.hero-centro .hero-actions .pill,
+.hero-centro .hero-actions .btn-secondario {
+  padding: 0 var(--s-3);
+  white-space: nowrap;
+}
+.proposta-foto .photo-frame {
+  box-sizing: border-box;
+  width: 100%;
+}
+/* Una sola altezza per tutti i tasti */
+.btn-header,
+.hero-centro .hero-actions .pill,
+.hero-centro .hero-actions .btn-secondario {
+  min-height: 48px;
+}
+.btn-header {
+  font-size: var(--t-m);
 }

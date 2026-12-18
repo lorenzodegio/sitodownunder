@@ -12,7 +12,7 @@ export default async function HomePage() {
   const vista = await loadSlotVista();
 
   return (
-    <SiteFrame id="top">
+    <SiteFrame id="top" fineScura>
       {/* Le vecchie ancore (/#menu, /#pranzo…) stanno su QR code e Instagram: portano alla pagina nuova. */}
       <script dangerouslySetInnerHTML={{ __html: scriptAncoreVecchie(nataleAttivo()) }} />
       <Hero />
