@@ -5974,11 +5974,10 @@ main > .hero:first-child {
   content: none;
   display: none;
 }
-.proposta-neve,
-.neve-caduta,
-.neve-fiocco {
+.proposta-neve {
   display: none;
 }
+/* I fiocchi che cadono restano, solo nella hero e sotto il testo */
 
 /* Eventi: tutta la prima parte su inchiostro, in ogni stagione */
 .pagina-testa-scura {
