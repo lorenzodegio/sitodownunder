@@ -1,3 +1,4 @@
+import { Cucitura } from "@/components/Cucitura";
 import { Hero } from "@/components/Hero";
 import { LaProposta } from "@/components/LaProposta";
 import { PuntiForti } from "@/components/PuntiForti";
@@ -17,6 +18,7 @@ export default async function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: scriptAncoreVecchie(nataleAttivo()) }} />
       <Hero />
       <LaProposta vista={vista} />
+      <Cucitura da="fondo" a="ink" motivo="mare" />
       <PuntiForti />
     </SiteFrame>
   );

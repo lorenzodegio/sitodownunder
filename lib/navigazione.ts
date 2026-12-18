@@ -34,11 +34,11 @@ export function pagineNav(natale: boolean): Pagina[] {
 /** Menu da smartphone, in quest'ordine. */
 export function vociMobile(natale: boolean): VoceMobile[] {
   return [
-    { href: "/pranzo", label: "Pranzo del giorno", nota: "lun–ven" },
-    { href: URL_PDF, label: "Menù PDF", nota: "scarica ↓", scarica: true },
+    { href: "/pranzo", label: "Pranzo del giorno" },
+    { href: "/menu", label: "Menù" },
     { href: "/eventi", label: "Eventi e aperitivi" },
-    ...(natale ? [{ href: URL_NATALE, label: "Natale", nota: "dicembre", evidenza: true }] : []),
-    { href: URL_INFO, label: "Info e orari", nota: "orari e feste" },
+    ...(natale ? [{ href: URL_NATALE, label: "Natale" }] : []),
+    { href: URL_INFO, label: "Info e orari" },
     { href: "/contatti", label: "Contatti" },
   ];
 }
