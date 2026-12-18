@@ -12,6 +12,8 @@ import { hours, type MinuteRange } from "@/data/locale";
 const INIZIO_SERA = 18 * 60;
 const INIZIO_AVVISO = "2026-11-30";
 const FINE_AVVISO = "2027-01-06";
+/** La striscia in cima parte con la chiusura, non prima. */
+const INIZIO_STRISCIA = "2026-12-24";
 
 const GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"] as const;
 const ORDINE = [1, 2, 3, 4, 5, 6, 0] as const;
@@ -146,28 +148,13 @@ function avvisoAcceso(today: string): boolean {
   return nelPeriodo(today, INIZIO_AVVISO, FINE_AVVISO);
 }
 
-/** Striscia in cima. Una fase alla volta. Dal 7 gennaio non c’è. */
+/**
+ * Striscia in cima. Compare solo quando la chiusura è cominciata (dal 24 dicembre),
+ * così prima non sembra che il locale sia chiuso adesso. Dal 7 gennaio non c’è.
+ */
 export function strisciaFeste(now = new Date()): StrisciaFeste | null {
   const today = romeToday(now);
-  if (!avvisoAcceso(today)) return null;
-  if (today <= "2026-12-06") {
-    return {
-      timbro: "CHIUSI",
-      tono: "chiusi",
-      forte: "Lunedì 7 e martedì 8 dicembre siamo chiusi.",
-      resto: "Sant’Ambrogio e l’Immacolata: la ciurma si prende il ponte.",
-      restoBreve: "Buon ponte!",
-    };
-  }
-  if (today <= "2026-12-08") {
-    return {
-      timbro: "CHIUSI",
-      tono: "chiusi",
-      forte: "Oggi siamo chiusi per il ponte.",
-      resto: "Si riapre mercoledì 9 alle 11:30.",
-      restoBreve: null,
-    };
-  }
+  if (!avvisoAcceso(today) || today < INIZIO_STRISCIA) return null;
   if (today <= "2027-01-01") {
     return {
       timbro: "CHIUSI",
